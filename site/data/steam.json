@@ -1,6 +1,6 @@
 {
   "app": {
-    "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/074600ae50b4dfcccdceafcfdac5b0e3bf812781/capsule_231x87.jpg",
+    "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/10a7e0a1a3052b150d02fe65006f27b18d0fcad5/capsule_231x87.jpg",
     "developers": [
       "Tiny Depth Studio"
     ],
@@ -10,10 +10,10 @@
       "Simulation",
       "Strategy"
     ],
-    "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/319a7aaf6ee37ca51712b6d09859b94358ee84f2/header.jpg",
+    "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/aa92877101864354b76bc7373fe64e4064bd416f/header.jpg",
     "id": 5526030,
     "is_free": false,
-    "name": "The Last Button",
+    "name": "Button Islands",
     "platforms": [
       "windows",
       "mac"
@@ -80,6 +80,6 @@
   ],
   "trailer": {
     "name": "Gameplay Trailer",
-    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257498429/7ccac0646f9de30df0e5f6c7cacdb9747ee0a74f/movie_600x337.jpg"
+    "thumb": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257498429/d069f4c6f1849ec71a8c7cad35f21deb82ff86da/movie_600x337.jpg"
   }
 }

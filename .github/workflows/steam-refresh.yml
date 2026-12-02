@@ -54,7 +54,7 @@ jobs:
           git fetch --depth=1 origin main
           git reset --mixed FETCH_HEAD
 
-          git add index.html 404.html privacy-policy.html terms-of-service.html
+          git add index.html 404.html guide.html privacy-policy.html terms-of-service.html
           if [ -f site/data/steam.json ]; then git add site/data/steam.json; fi
           if git diff --cached --quiet; then
             echo "Nothing new once synced with main."

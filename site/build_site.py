@@ -13,7 +13,8 @@ The page ships no script at all. Its Content-Security-Policy allows only the
 one inline stylesheet (pinned by hash) and images from here and Steam's CDN.
 
 Also renders 404.html, which GitHub Pages serves for any missing path under
-this site, so its links are absolute.
+this site, so its links are absolute, and guide.html, the game guide, from
+site/data/guide.json (copied from the game by site/guide_export.py).
 
 Run:  python site/steam.py && python site/build_site.py
 """
@@ -36,6 +37,8 @@ import landing_style as style_module
 
 DATA = os.path.join(HERE, "data", "steam.json")
 PRELAUNCH = os.path.join(HERE, "data", "prelaunch.json")
+GUIDE_DATA = os.path.join(HERE, "data", "guide.json")
+GUIDE_OUT = os.path.join(ROOT, "guide.html")
 OUT = os.path.join(ROOT, "index.html")
 NOT_FOUND_OUT = os.path.join(ROOT, "404.html")
 LEGAL_PAGES = ["privacy-policy.html", "terms-of-service.html"]
@@ -91,6 +94,21 @@ PAGE = """<!DOCTYPE html>
 <main>
 {news_block}
 {media_block}
+  <section class="block" id="guide">
+    <div class="wrap">
+     <div class="panel">
+      <div class="block-head">
+        <span class="kicker">Guide</span>
+        <h2>How it all works</h2>
+        <p class="block-dek">Every window, mechanic and feature of the game in plain words: the same guide the game shows in its Guide panel.</p>
+      </div>
+      <div class="legal-row">
+        <a class="btn" href="guide.html">Read the guide</a>
+      </div>
+     </div>
+    </div>
+  </section>
+
   <section class="block" id="legal">
     <div class="wrap">
      <div class="panel">
@@ -139,6 +157,7 @@ NOT_FOUND = """<!DOCTYPE html>
     <p class="lede">This page does not exist. It may have moved, or the link was mistyped.</p>
     <div class="hero-actions">
       <a class="btn" href="{site_url}">Back to {name}</a>
+      <a class="btn ghost" href="{site_url}guide.html">Game guide</a>
       <a class="btn ghost" href="{studio_url}">Tiny Depth Studio</a>
     </div>
   </div>
@@ -153,6 +172,93 @@ NOT_FOUND = """<!DOCTYPE html>
 </body>
 </html>
 """
+
+GUIDE_PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{csp}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Game guide - {name}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{description}">
+<meta property="og:title" content="{name} game guide">
+<meta property="og:description" content="{description}">
+<meta property="og:type" content="article">
+<style>{css}</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-brand" href="index.html">{name}</a>
+    <nav class="topbar-nav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="#topics">Topics</a>
+      <a href="index.html#legal">Legal</a>
+    </nav>
+    {topbar_cta}
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">Game guide</span>
+    <h1>How {name} works</h1>
+    <p class="lede">{description}</p>
+    <div class="hero-actions">
+      <a class="btn" href="#topics">Browse the topics</a>
+      <a class="btn ghost" href="index.html">Back to {name}</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="topics">
+    <div class="wrap">
+     <div class="panel">
+      <div class="block-head">
+        <span class="kicker">Topics</span>
+        <h2>{count} topics</h2>
+        <p class="block-dek">In the same order as the Guide panel of the game. In the game a topic appears once you unlock what it describes, so here you can also read ahead.</p>
+      </div>
+      <nav class="toc" aria-label="Guide topics">
+{toc}
+      </nav>
+     </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+     <div class="panel">
+      <div class="topics">
+{topics}
+      </div>
+     </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer class="site">
+    <span>© {year} <a href="{studio_url}">{developer}</a> · <a href="mailto:{email}">{email}</a></span>
+    <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-of-service.html">Terms of Service</a></span>
+  </footer>
+</div>
+
+</body>
+</html>
+"""
+
+GUIDE_TOPIC = """        <article class="topic" id="{id}">
+          <h3>{name}</h3>
+{paragraphs}
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>"""
+
+GUIDE_DESCRIPTION = ("Every window, mechanic and feature of Button Islands in plain words. "
+                     "The same guide is in the game: open Guide from the menu or press F2.")
 
 NEWS_BLOCK = """  <section class="block" id="news">
     <div class="wrap">
@@ -277,7 +383,7 @@ def calls_to_action(app):
 
 
 def nav_links(has_news, has_media):
-    links = []
+    links = ['      <a href="guide.html">Guide</a>']
     if has_news:
         links.append('      <a href="#news">Updates</a>')
     if has_media:
@@ -354,6 +460,37 @@ def artwork(app, has_media):
     return og, art
 
 
+def render_guide(app, topbar_cta, year):
+    topics = json.load(io.open(GUIDE_DATA, encoding="utf-8"))["topics"]
+    toc = "\n".join(
+        '        <a href="#{0}">{1}</a>'.format(esc(topic["id"]), esc(topic["name"]))
+        for topic in topics)
+    articles = "\n".join(
+        GUIDE_TOPIC.format(
+            id=esc(topic["id"]),
+            name=esc(topic["name"]),
+            paragraphs="\n".join("          <p>{0}</p>".format(esc(line)) for line in topic["paragraphs"]),
+        )
+        for topic in topics)
+    css = style_module.GUIDE_CSS
+    page = GUIDE_PAGE.format(
+        csp=content_security_policy(css),
+        css=css,
+        name=esc(app["name"]),
+        description=esc(GUIDE_DESCRIPTION),
+        topbar_cta=topbar_cta,
+        count=len(topics),
+        toc=toc,
+        topics=articles,
+        year=year,
+        developer=esc((app.get("developers") or ["Tiny Depth Studio"])[0]),
+        email=EMAIL,
+        studio_url=STUDIO_URL,
+    )
+    io.open(GUIDE_OUT, "w", encoding="utf-8", newline="\n").write(page)
+    return len(topics)
+
+
 def absolute(url):
     return url if url.startswith("https://") else SITE_URL + url
 
@@ -404,10 +541,13 @@ def main():
         studio_url=STUDIO_URL,
     )
     io.open(NOT_FOUND_OUT, "w", encoding="utf-8", newline="\n").write(not_found)
+    guide_topics = render_guide(
+        app, topbar_cta,
+        datetime.datetime.fromtimestamp(newest, datetime.timezone.utc).year if newest else 2026)
     stamp_legal_pages()
-    print("index.html ({0}): {1} news, {2} media tiles".format(
+    print("index.html ({0}): {1} news, {2} media tiles; guide.html: {3} topics".format(
         "store" if app["store_live"] else "pre-launch",
-        min(NEWS_SHOWN, len(news)), shots + (1 if data.get("trailer") else 0)))
+        min(NEWS_SHOWN, len(news)), shots + (1 if data.get("trailer") else 0), guide_topics))
 
 
 if __name__ == "__main__":

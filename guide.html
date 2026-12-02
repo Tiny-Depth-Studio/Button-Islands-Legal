@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://shared.akamai.steamstatic.com https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com https://shared.cloudflare.steamstatic.com; style-src 'sha256-2HsVxwL41Jv7YIciFvB/mXiEsOL7BaQajqQDii1tDvc='; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Game guide - Button Islands</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every window, mechanic and feature of Button Islands in plain words. The same guide is in the game: open Guide from the menu or press F2.">
+<meta property="og:title" content="Button Islands game guide">
+<meta property="og:description" content="Every window, mechanic and feature of Button Islands in plain words. The same guide is in the game: open Guide from the menu or press F2.">
+<meta property="og:type" content="article">
+<style>
+  :root {
+    --bg: #f6f9fd;
+    --surface: #ffffff;
+    --surface-soft: #eef5fc;
+    --sky-top: #3fb4ff;
+    --sky-mid: #8fd6ff;
+    --sky-low: #d9f3ff;
+    --sky-strong: #9fd3ff;
+    --on-sky: #1a2a4a;
+    --ink: #142038;
+    --ink-dim: #4a5874;
+    --ink-faint: #7a879f;
+    --accent: #1f6fd6;
+    --accent-hover: #1858ad;
+    --gold: #f2b324;
+    --line: #dde6f1;
+    --line-strong: #c6d3e4;
+    --shadow: 0 1px 2px rgba(20, 32, 56, 0.06), 0 12px 32px -18px rgba(20, 32, 56, 0.28);
+    --font: "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 14px;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(38% 14% at 14% 22%, rgba(255, 255, 255, 0.85), transparent 70%),
+      radial-gradient(30% 11% at 22% 26%, rgba(255, 255, 255, 0.7), transparent 70%),
+      radial-gradient(34% 12% at 84% 14%, rgba(255, 255, 255, 0.8), transparent 70%),
+      radial-gradient(26% 10% at 76% 19%, rgba(255, 255, 255, 0.65), transparent 70%),
+      radial-gradient(40% 12% at 60% 62%, rgba(255, 255, 255, 0.55), transparent 70%),
+      linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--sky-low) 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--sky-strong); color: var(--ink); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-hover); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+
+  .wrap {
+    width: min(1040px, 100%);
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 5vw, 2.4rem);
+  }
+
+  /* ---------- nav ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.9);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+  .topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: linear-gradient(90deg,
+      #3b86f0 0 16.6%, #1fb3a6 16.6% 33.3%, #3fbf63 33.3% 50%,
+      #f2b324 50% 66.6%, #e8384f 66.6% 83.3%, #8b4fd8 83.3% 100%);
+  }
+  .topbar-inner {
+    width: min(1040px, 100%);
+    margin: 0 auto;
+    padding: 0.7rem clamp(1rem, 5vw, 2.4rem);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+  .topbar-brand {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .topbar-brand:hover { color: var(--ink); }
+  .topbar-nav { display: flex; gap: 1.6rem; font-size: 0.92rem; font-weight: 500; }
+  .topbar-nav a { color: var(--ink-dim); }
+  .topbar-nav a:hover { color: var(--ink); }
+  .topbar-cta { justify-self: end; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.72rem 1.45rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(20, 32, 56, 0.12), 0 8px 20px -12px rgba(31, 111, 214, 0.7);
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover { background: var(--accent-hover); color: #ffffff; transform: translateY(-1px); }
+  .btn.sm { padding: 0.46rem 1rem; font-size: 0.86rem; border-radius: 8px; }
+  .btn.ghost {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line-strong);
+    box-shadow: 0 1px 2px rgba(20, 32, 56, 0.06);
+  }
+  .btn.ghost:hover { background: var(--surface-soft); color: var(--ink); border-color: var(--ink-faint); }
+  .btn.soon, .btn.soon:hover {
+    cursor: default;
+    transform: none;
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(4rem, 11vw, 7rem) 0 clamp(3.4rem, 8vw, 5rem);
+  }
+  .hero .kicker { color: var(--on-sky); }
+  .hero .lede { color: var(--on-sky); }
+  a.studio-link:hover { color: #ffffff; }
+  .kicker {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 8vw, 4.4rem);
+    line-height: 1.04;
+    margin-bottom: 1.1rem;
+  }
+  .lede {
+    color: var(--ink-dim);
+    font-size: clamp(1.02rem, 2.3vw, 1.16rem);
+    max-width: 58ch;
+    margin: 0 auto 1.9rem;
+  }
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.6rem;
+  }
+  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem; }
+  .chip {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.26rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--ink-dim);
+  }
+  .chip.free { color: var(--accent); border-color: var(--sky-strong); }
+  .hero-art {
+    display: block;
+    width: min(760px, 100%);
+    margin: clamp(2rem, 6vw, 3rem) auto 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  /* ---------- sections ---------- */
+  section.block { padding: clamp(2.4rem, 7vw, 4rem) 0; }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: clamp(1.8rem, 5vw, 2.8rem) clamp(1.2rem, 4vw, 2.6rem);
+    box-shadow: var(--shadow);
+  }
+  .block-head { margin-bottom: clamp(1.4rem, 4vw, 2rem); }
+  .block-head .kicker { margin-bottom: 0.6rem; }
+  .block-head h2 { font-size: clamp(1.55rem, 4vw, 2.1rem); }
+  .block-dek { color: var(--ink-dim); font-size: 1rem; max-width: 58ch; margin: 0.6rem auto 0; }
+  .block-more { margin-top: clamp(1.6rem, 4vw, 2.2rem); }
+
+  /* ---------- news ---------- */
+  .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .news-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    text-align: left;
+    padding: 1.3rem 1.4rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: inherit;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .news-card:hover { color: inherit; border-color: var(--sky-strong); transform: translateY(-2px); }
+  .news-meta { display: flex; gap: 0.55rem; flex-wrap: wrap; font-size: 0.76rem; font-weight: 600; color: var(--ink-faint); }
+  .news-card h3 { font-size: 1.05rem; line-height: 1.32; }
+  .news-card p { margin: 0; font-size: 0.92rem; color: var(--ink-dim); }
+  .news-card .more { margin-top: auto; font-size: 0.86rem; font-weight: 600; color: var(--accent); }
+
+  /* ---------- media ---------- */
+  .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; }
+  .shot {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .shot:hover { transform: translateY(-2px); border-color: var(--sky-strong); }
+  .shot img { aspect-ratio: 16 / 9; object-fit: cover; }
+  .shot.trailer { grid-column: span 2; }
+  .shot.trailer::after {
+    content: "▶";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 2.2rem;
+    color: #ffffff;
+    text-shadow: 0 3px 14px rgba(20, 32, 56, 0.5);
+    background: linear-gradient(180deg, rgba(20, 32, 56, 0.04), rgba(20, 32, 56, 0.32));
+  }
+
+  /* ---------- legal + footer ---------- */
+  .legal-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; }
+  footer.site {
+    padding: 2rem 0 3rem;
+    color: var(--ink-dim);
+    font-size: 0.86rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  footer.site a { color: var(--ink-dim); }
+  footer.site a:hover { color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .topbar-inner { grid-template-columns: 1fr auto; }
+    .topbar-nav { display: none; }
+    .shot.trailer { grid-column: span 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .news-card, .shot { transition: none; }
+  }
+
+  /* ---------- guide ---------- */
+  .toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0.5rem;
+    text-align: left;
+  }
+  .toc a {
+    display: block;
+    padding: 0.55rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: border-color 0.15s ease;
+  }
+  .toc a:hover { color: var(--ink); border-color: var(--sky-strong); }
+  .topics { display: grid; gap: 1rem; text-align: left; }
+  .topic {
+    padding: 1.3rem 1.4rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    scroll-margin-top: 5rem;
+  }
+  .topic h3 { font-size: 1.2rem; line-height: 1.3; }
+  .topic p { margin: 0.6rem 0 0; color: var(--ink-dim); font-size: 0.98rem; }
+  .topic .to-top { display: inline-block; margin-top: 0.8rem; font-size: 0.82rem; font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toc a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-brand" href="index.html">Button Islands</a>
+    <nav class="topbar-nav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="#topics">Topics</a>
+      <a href="index.html#legal">Legal</a>
+    </nav>
+    <a class="btn sm topbar-cta" href="https://store.steampowered.com/app/5526030/">Steam</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">Game guide</span>
+    <h1>How Button Islands works</h1>
+    <p class="lede">Every window, mechanic and feature of Button Islands in plain words. The same guide is in the game: open Guide from the menu or press F2.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#topics">Browse the topics</a>
+      <a class="btn ghost" href="index.html">Back to Button Islands</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="topics">
+    <div class="wrap">
+     <div class="panel">
+      <div class="block-head">
+        <span class="kicker">Topics</span>
+        <h2>52 topics</h2>
+        <p class="block-dek">In the same order as the Guide panel of the game. In the game a topic appears once you unlock what it describes, so here you can also read ahead.</p>
+      </div>
+      <nav class="toc" aria-label="Guide topics">
+        <a href="#basics">Buttons and clicks</a>
+        <a href="#shop">Shop and placing</a>
+        <a href="#tiles">Bonus tiles</a>
+        <a href="#goals">Goals and stages</a>
+        <a href="#button_window">Button window</a>
+        <a href="#heat">Heat, wear and repairs</a>
+        <a href="#coatings">Coatings</a>
+        <a href="#plates">Plates</a>
+        <a href="#collection">Stats and collection</a>
+        <a href="#formations">Lines, mosaics and patterns</a>
+        <a href="#daily">Daily rewards</a>
+        <a href="#upgrades">Upgrades</a>
+        <a href="#workshop">Workshop</a>
+        <a href="#charged">Charged press</a>
+        <a href="#energy">Energy and batteries</a>
+        <a href="#auto_click">Auto click</a>
+        <a href="#pets">Helpers</a>
+        <a href="#skills">Skills</a>
+        <a href="#map">Map expansion</a>
+        <a href="#fog">Fog and finds</a>
+        <a href="#weather">Weather and effects</a>
+        <a href="#views">Overview and tags</a>
+        <a href="#specials">Special buttons</a>
+        <a href="#perks">Perks</a>
+        <a href="#mushrooms">Wild mushrooms</a>
+        <a href="#drones">Drones</a>
+        <a href="#photo">Photo Mode</a>
+        <a href="#renewal">Rebuild</a>
+        <a href="#skill_tree">Skill Tree</a>
+        <a href="#precision">Precision click</a>
+        <a href="#insurance">Insurance</a>
+        <a href="#short_circuit">Short circuits</a>
+        <a href="#loans">Loans</a>
+        <a href="#energy_market">Energy Market</a>
+        <a href="#stamps">Stamp papers</a>
+        <a href="#boost_plates">Boost plates</a>
+        <a href="#contracts">Contracts</a>
+        <a href="#balloons">Balloons</a>
+        <a href="#robot">Repair Robot</a>
+        <a href="#press_arms">Press Arms</a>
+        <a href="#spider">Spider Mech</a>
+        <a href="#rebuild">Ascension</a>
+        <a href="#mutators">Mutators</a>
+        <a href="#meteors">Meteor showers</a>
+        <a href="#islands">Trait islands</a>
+        <a href="#finale">The Last Button</a>
+        <a href="#offline">Offline earnings</a>
+        <a href="#shiny">Shiny buttons</a>
+        <a href="#store">Diamond Store</a>
+        <a href="#leaderboards">Leaderboards</a>
+        <a href="#menu">Menu, help and hotkeys</a>
+        <a href="#settings">Settings and saving</a>
+      </nav>
+     </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+     <div class="panel">
+      <div class="topics">
+        <article class="topic" id="basics">
+          <h3>Buttons and clicks</h3>
+          <p>Every button you place on the map earns coins when it is pressed. Click a button to press it yourself; the press counts the moment the mouse button goes down.</p>
+          <p>Harder shapes take more room to fit, but every press of them pays more.</p>
+          <p>Press quickly one after another to build a combo: the combo counter under your money grows and every step adds income. A short pause ends the combo.</p>
+          <p>Critical presses pay much more and show a big CRIT! Their chance does not come from the start but from tiles, upgrades, perks and other bonuses.</p>
+          <p>Hold the middle mouse button and drag, or use WASD or the arrow keys, to move the camera; the mouse wheel zooms.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="shop">
+          <h3>Shop and placing</h3>
+          <p>Buy new button shapes in the Shop. A bought shape follows the pointer until you place it on free ground; coins are only taken when you place it, so cancelling with Esc costs nothing.</p>
+          <p>Turn a shape with R or the right mouse button while placing it. Shapes can be turned but never mirrored.</p>
+          <p>The price of a shape grows with every copy of it standing on your map, and selling one lowers the next price again. To buy another copy you also need a copy of that shape at a high enough level, as its card shows.</p>
+          <p>Some shapes can only be owned a few times. More tabs open in the Shop later, each with its own kind of shapes.</p>
+          <p>Mixing shapes is often cheaper than buying many copies of one.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="tiles">
+          <h3>Bonus tiles</h3>
+          <p>Some tiles of the main map give a bonus to the button placed on them. Bronze, silver, gold and diamond tiles raise its income.</p>
+          <p>Speed tiles make auto presses come faster, Luck tiles raise the critical chance and Echo tiles give a chance for a press to pay twice. A Cursed tile lowers the income of the button standing on it but raises the income of every button touching it.</p>
+          <p>A button that covers several bonus tiles gets the bonus of each one. The first time a button covers a new kind of tile, a message explains it.</p>
+          <p>Rest the mouse on a free bonus tile to see exactly what it does.</p>
+          <p>The centre of the map has no bonus tiles, and the better kinds only appear farther out. Islands have no bonus tiles.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="goals">
+          <h3>Goals and stages</h3>
+          <p>The goal card on the left shows your next goal and what claiming it unlocks. When the goal is done the card glows: press Continue to claim it and open the new content.</p>
+          <p>Goals come one at a time in a fixed order, and claimed goals stay claimed for the rest of the game. The question mark on the card opens the guide topic of that goal.</p>
+          <p>Goals are grouped into the stages of the game. After the very last goal the card disappears, and new things open as your total earnings grow.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="button_window">
+          <h3>Button window</h3>
+          <p>Right click a button, or press R while the pointer is over it, to open its window.</p>
+          <p>The Stats part shows where the button&#x27;s income comes from: shape, tiles, coating, level, expertise, synergy, formations and auto press, and how many presses it has left before it wears out.</p>
+          <p>Raise the button&#x27;s level with coins. Levels have no cap, and the buy button switches between one level, ten levels and as many as you can afford. More parts of the window open as the game goes on: coating, energy, plate, frame, colour tag and perk slots.</p>
+          <p>Move puts the button somewhere else for free. Sell asks first and gives back part of everything spent on that button, and its perks return to your inventory. If it is your last button that earns coins, you always get enough back to buy a new one.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="heat">
+          <h3>Heat, wear and repairs</h3>
+          <p>Pressing the same button by hand too fast heats it up. A hot button turns red and starts to smoke; if you keep pressing, it breaks. Stronger coatings and higher levels heat up faster, and a short pause lets a button cool down quicker.</p>
+          <p>Every press, by hand or automatic, also wears a button down. Scratches and fading on its cap show how much life it has left, and when its presses run out it breaks. Better coatings last longer.</p>
+          <p>A worn button can get stuck on a press: an exclamation mark appears and it earns nothing. Press it a few more times to wiggle it free, or wait and it frees itself.</p>
+          <p>A broken button earns nothing until you repair it. Its Move button turns into Repair, and your very first repair is free. A repair also gives the button all its presses back.</p>
+          <p>Dust gathers on buttons nobody presses and puffs away on the next press; it is only for looks.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="coatings">
+          <h3>Coatings</h3>
+          <p>A new button starts with a plastic coating unless a bonus gives it a better one. In the button&#x27;s window you can coat it with the next, better material, one step at a time.</p>
+          <p>Each better coating raises the button&#x27;s income and how many presses it lasts, and some add perk slots. It also changes the look and sound, but the button heats up faster, costs more to level up and uses more energy when it presses itself.</p>
+          <p>Buttons touching each other with the same coating, other than plastic, give each other synergy income.</p>
+          <p>Queue lines up the next coatings so they are bought on their own as soon as you have the coins. Strip takes a coating one step back and gives back part of its price.</p>
+          <p>The rarest coatings stay locked until much later in the game.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="plates">
+          <h3>Plates</h3>
+          <p>Plates are skins for a button&#x27;s housing. Pick one in the Plate part of the button&#x27;s window.</p>
+          <p>New plates unlock for good as your total earnings grow, and an unlocked plate is free to put on any button. Plates only change the look and give no bonus.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="collection">
+          <h3>Stats and collection</h3>
+          <p>The Stats button opens the Statistics window: your earnings, clicks, presses, records and play time, plus every achievement sorted by stage. Achievements give no reward but unlock the matching Steam achievement, and some stay secret until you earn them.</p>
+          <p>Three buttons in that window open more. Collection lists your pattern book, shape expertise, coating expertise and relics. Income splits your recent income by source, shape and button. Effects lists your current values, such as critical chance or offline time, and every active bonus.</p>
+          <p>Shape expertise grows as you press each shape over the whole game and raises its income. Coating expertise grows with every button you coat and gives ranks with badges. Both are kept forever.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="formations">
+          <h3>Lines, mosaics and patterns</h3>
+          <p>How buttons sit together pays too. A row or column of an area that is completely filled with buttons is a Line and raises the income of every button in it.</p>
+          <p>A three by three block fully covered by buttons with the same coating, other than plastic, is a Mosaic.</p>
+          <p>Some arrangements of buttons form patterns, like a block, a staircase or a ring; turned or mirrored also counts. Each different pattern a button is part of adds its bonus, and a newly found pattern is saved in the pattern book of the Collection.</p>
+          <p>The Line, Mosaic and Pattern rows of a button&#x27;s window show what it gets.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="daily">
+          <h3>Daily rewards</h3>
+          <p>The Daily window has three parts. Claim the login reward once a day; missing a day starts the streak over, and the last day of the streak pays the most.</p>
+          <p>Today&#x27;s quests give extra rewards and renew every day. Claim every quest to open the daily chest.</p>
+          <p>Rewards grow with your income. A red dot on the Daily button means something is ready to claim.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="upgrades">
+          <h3>Upgrades</h3>
+          <p>Upgrades are one-time purchases paid with coins. Their tabs cover clicks, auto presses, combos, criticals, coatings, tiles, synergy, prices and offline earnings, plus shape upgrades that open with their shapes.</p>
+          <p>Each tab is a chain: it shows only the next upgrade, and the one after it appears once you buy it. An upgrade stays locked until your earnings in this run are high enough.</p>
+          <p>Use the search field to find an upgrade by name.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="workshop">
+          <h3>Workshop</h3>
+          <p>The Workshop sells upgrades with levels. Each level costs more than the one before, and the levels stack. Buy one level, ten levels or as many as you can afford at once.</p>
+          <p>New rows appear as your run earns more or as you unlock the things they improve, such as helpers or islands.</p>
+          <p>Later the window gets more tabs paid with other currencies; their own topics explain them.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="charged">
+          <h3>Charged press</h3>
+          <p>Hold the left mouse button on a button without moving the mouse, then let go. A ring fills while you hold, and the release pays about what clicking for that time would have paid, up to a full ring, so you can rest your finger.</p>
+          <p>A charged press counts as a single press for heat and wear and ends your combo. Moving the mouse cancels the charge.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="energy">
+          <h3>Energy and batteries</h3>
+          <p>The energy island and the battery island lie next to the main map. Buttons on the energy island make energy each time they are pressed, by you or by your helpers.</p>
+          <p>Battery shapes from the Batteries tab of the Shop can only stand on the battery island. They store energy, cannot be pressed and earn no coins; raising a battery&#x27;s level lets it hold more.</p>
+          <p>The energy bar under your money shows the stored energy. Rest the mouse on it to see what comes in, what goes out and how long until the batteries are full or empty. When the batteries are full, extra energy is lost; when they are empty, the bar blinks red.</p>
+          <p>Both islands can be made bigger later.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="auto_click">
+          <h3>Auto click</h3>
+          <p>Turn on Auto click in the Energy part of a button&#x27;s window and the button presses itself, spending stored energy on every press. Only buttons on the main map and on islands that earn coins can do this.</p>
+          <p>Bigger buttons, higher levels and better coatings use more energy per press. When the batteries run empty, auto presses wait until energy comes in again.</p>
+          <p>Energy priority decides which buttons get energy first when there is not enough for all of them; the rule counts for every button.</p>
+          <p>Turbo appears for buttons with a high level: it presses twice as fast for twice the energy, and its presses heat the button.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="pets">
+          <h3>Helpers</h3>
+          <p>The paw button opens the Helpers window, where helpers are bought and levelled up with coins.</p>
+          <p>Rabbits hop from button to button and press each one they land on, without using energy or heating anything. A new rabbit starts on the energy island, where its presses make energy; switch its Arena to send it to the main map to earn coins instead.</p>
+          <p>Each rabbit has its own level, and higher levels make it rest less between jumps. Rabbits skip broken buttons.</p>
+          <p>More kinds of helpers join this window later.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="skills">
+          <h3>Skills</h3>
+          <p>Skills are short, powerful boosts in the column on the right of the screen. Each skill opens with a goal and drops into the column.</p>
+          <p>Click a skill or press its number key to use it. Rest the mouse on it to see its effect, how long it lasts and when it is ready again; the waiting time starts the moment you use it.</p>
+          <p>The Skills button opens the skill upgrades: levels cost coins and make a skill stronger, last longer and come back sooner.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="map">
+          <h3>Map expansion</h3>
+          <p>The Expand button, or the M key, opens the Expansions window with one card for the main map and one for each island. Each purchase makes that area bigger: the main map grows by one row and one column, and your buttons stay where they are.</p>
+          <p>Every expansion costs more than the one before.</p>
+          <p>An area that is completely filled gives a bonus while it stays full: a full main map raises all income, a full energy island makes more energy and a full battery island makes auto presses cheaper.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="fog">
+          <h3>Fog and finds</h3>
+          <p>Ground you add to the main map during a run comes covered in fog. Place or move a button onto a fogged tile to clear it; fog left in place does no harm.</p>
+          <p>Some fogged tiles hide a find. Chests, urns and crates give coins and Perk Dust, and some crates hold a free perk box instead of dust; a rare hoard gives much more. The Expansions window tells how many finds the next expansion hides, and outer ground hides more.</p>
+          <p>Farther out you can also dig up relics. A relic gives a small permanent bonus, grows stronger each time you find it again up to a limit and is kept forever; the Collection lists them.</p>
+          <p>Fog and finds come back new with every run.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="weather">
+          <h3>Weather and effects</h3>
+          <p>Now and then a weather event changes the sky over your islands. Most weather raises all income, some also brings a small drawback, and rarer weather boosts more. A message tells you when a weather begins and ends.</p>
+          <p>The strip at the top right shows active effects: a green icon for bonuses and a red one for drawbacks. Rest the mouse on an icon to list every effect with its source and time left, and click to keep the list open.</p>
+          <p>The round weather icon at the end of the strip shows the current weather or a forecast of the next one. Forecasts can be wrong; the Weather Station in the Workshop makes them surer.</p>
+          <p>New kinds of weather unlock as you claim goals.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="views">
+          <h3>Overview and tags</h3>
+          <p>The Overview button, or the V key, shows your whole map from above with the level of every button over it, so you can see which one to level next. The interface hides and buttons cannot be pressed; press V or Esc to go back.</p>
+          <p>In a button&#x27;s window you can give it a colour tag. The Tag part then offers actions for every button with that colour at once, such as buying levels or the next coating, or switching auto click on or off; the cheapest buttons are served first. Tagged buttons show their colour in the Overview.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="specials">
+          <h3>Special buttons</h3>
+          <p>The Specials tab of the Shop sells special buttons with their own rules. Each one opens with a goal, and you can own only a few of each.</p>
+          <p>Piggy Bank saves up value over time and pays it all on the next press; it never presses itself. Bomb also presses everything around it when it is ready, then recharges. Counter pays a big bonus every few presses, and the number above it counts down. Mirror copies the value of its best neighbour.</p>
+          <p>Metronome, Fuse and Totem cannot be pressed and work on the buttons around them: Metronome speeds up their auto presses, Fuse soaks up their heat and blows when full, and Totem raises their critical chance. Their window shows their range.</p>
+          <p>Solar Panel stands only on the energy island and makes energy depending on the weather.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="perks">
+          <h3>Perks</h3>
+          <p>Perks give a button extra effects. They drop now and then while you press buttons, and perk boxes bought with coins in the Perks window give more; each perk you own makes the next box cost more. When the inventory is full, a perk that drops is lost.</p>
+          <p>Put a perk into a free slot in the Perks part of a button&#x27;s window. Coatings add slots, and extra slots can be bought. Some perks only fit batteries, helpers or boost plates; helper perks go into slots in the Helpers window.</p>
+          <p>Perks come in rarities from Common to Mythic and carry bonus stats. Level a perk up with Perk Dust, reroll its bonus stats with Perk Dust, merge a spare copy of the same perk into it to add its levels, or discard a perk you do not need, which gives nothing back.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="mushrooms">
+          <h3>Wild mushrooms</h3>
+          <p>A ground tile that earns coins and stays empty for a long time grows a purple dust mushroom, even while the game is closed, though much more slowly then. Only a few mushrooms grow at once.</p>
+          <p>Click a mushroom to pick it and get Perk Dust. Placing a button on its tile crushes it, so leaving a few tiles free pays off a little.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="drones">
+          <h3>Drones</h3>
+          <p>Drones are bought in the Drones tab of the Helpers window. A drone flies over the main map, hovers over a button, presses it a few times and moves on.</p>
+          <p>Its Route decides which buttons it visits, for example the strongest, the nearest or the most worn ones. Each drone has its own level, which gives it more presses per stop and faster pressing.</p>
+          <p>Drones never press buttons on the energy island.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="photo">
+          <h3>Photo Mode</h3>
+          <p>The camera button, or the C key, opens Photo Mode. The interface hides and you can move, turn, tilt and zoom the camera freely: Q and E turn, Z and X tilt, and dragging with the right mouse button circles around.</p>
+          <p>Press Space or Take Photo to take a picture, and Tab or Filter to try a different look. Photos are saved as image files in a Photos folder next to your save, and on Steam they are also added to your screenshot library.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="renewal">
+          <h3>Rebuild</h3>
+          <p>Once your run has earned enough, the Rebuild button, or the P key, lets you start the map over for Chips. The deeper the run, the more Chips you get. Before the new run begins, your buttons press themselves one last time and break.</p>
+          <p>Every Chip you have ever earned raises all income, even after you spend it. Spend Chips in the Chip Lab tab of the Workshop and in the Skill Tree, so every new run grows faster than the last.</p>
+          <p>A rebuild resets coins, buttons, land, islands, upgrades, Workshop levels, helpers and skill levels. It keeps Chips, the Chip Lab, the Skill Tree, perks, relics, goals, diamonds, stats and achievements.</p>
+          <p>Once a run has passed what a rebuild needs, every price keeps rising with inflation, a sign that it is time to rebuild. The Run Journal in the Rebuild window compares each run with the one before and with your best times.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="skill_tree">
+          <h3>Skill Tree</h3>
+          <p>Open skill tree in the Rebuild window shows a round tree with four branches: Click, Idle, Luck and Placement. Drag to look around and use the mouse wheel to zoom.</p>
+          <p>Nodes cost Chips and open next to nodes you already own; hidden nodes appear as the tree grows. Bought nodes stay through rebuilds.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="precision">
+          <h3>Precision click</h3>
+          <p>A small ring sits on the cap of the button under the pointer. Click inside the ring and that press pays much more; the ring jumps to a new spot after every press by hand.</p>
+          <p>Precision works together with charged presses, combos and criticals.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="insurance">
+          <h3>Insurance</h3>
+          <p>The Insurance policy row in a button&#x27;s window sells a one-time policy. The next time that button breaks, from heat, wear or anything else, it is repaired for free on the spot and the policy is used up.</p>
+          <p>A policy costs more the more worn the button is, and a button that is almost worn out cannot be insured.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="short_circuit">
+          <h3>Short circuits</h3>
+          <p>Now and then the cables from the energy island to the batteries start to spark and a warning appears. Hold the left mouse button on the sparking cable until its ring fills to fix it.</p>
+          <p>If the warning runs out first, the batteries cannot charge for a while. The fault shows in the effects strip at the top right until it ends.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="loans">
+          <h3>Loans</h3>
+          <p>Click your money at the top of the screen to open the Loan window. It offers a few loans for a limited time, each with its amount, total to repay, interest and the share of your income that goes to the debt. Fair offers and shark offers both appear, so read the terms.</p>
+          <p>After you borrow, a share of everything you earn pays the debt back on its own, and the debt shows under your money. Click it to pay everything back at once.</p>
+          <p>You can have only one loan at a time and must wait a little after paying one off. Borrowed coins do not count as earnings, and a rebuild clears debt and offers.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="energy_market">
+          <h3>Energy Market</h3>
+          <p>Click the energy bar to open the Energy Market and sell a quarter, half or all of your stored energy for coins.</p>
+          <p>The price follows how much your auto presses earn from each unit of energy, and it also rises and falls through the real day. The window shows the trend and the best hour coming up.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="stamps">
+          <h3>Stamp papers</h3>
+          <p>The Specials tab of the Shop sells easy, medium and hard stamp papers. Each paper shows a random layout of buttons, and each one costs more than the last.</p>
+          <p>Place your buttons exactly like the paper on the map or an island; turned or mirrored also counts. Only the positions matter, not coatings or levels, and batteries do not count. A message tells you when your layout matches; then stamp the paper in the same tab.</p>
+          <p>A stamped paper is used up and raises all income until the next rebuild, even if you move the buttons later. Unused papers wait in the tab, even through rebuilds, but you can hold only a few; sell one to make room.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="boost_plates">
+          <h3>Boost plates</h3>
+          <p>The Boost Plate card in the Specials tab of the Shop lays a plate on one tile of the main map or an island, even under a button that already stands there. Each plate costs more than the last.</p>
+          <p>Click a free plate to put a plate perk into it. A button gets the perks of all the plates under it only when every tile it covers has a plate.</p>
+          <p>Right click a free plate to remove it for part of its price. Plates are cleared at a rebuild, and their perks go back to your inventory.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="contracts">
+          <h3>Contracts</h3>
+          <p>The Contracts button opens the contract board. A contract asks you to reach a target before its time runs out, and every contract needs a stake in coins, paid when you accept it.</p>
+          <p>Reach the target in time and the reward, coins worth several times the stake plus Perk Dust, is paid at once. If time runs out or you abandon the contract, the stake is lost.</p>
+          <p>Only one contract runs at a time, and the board offers new contracts over time. The clock keeps running while the game is closed, but progress only counts while you play. A rebuild ends a running contract.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="balloons">
+          <h3>Balloons</h3>
+          <p>A hover platform floats over a far corner of the main map, and every few minutes a balloon inflates on it. Click the balloon before it deflates to pop it for coins.</p>
+          <p>Some balloons are special: a gold balloon pays more, a bomb balloon also presses the buttons near that corner, and an energy balloon fills your batteries. A special balloon shows its name while it inflates.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="robot">
+          <h3>Repair Robot</h3>
+          <p>The Repair Robot is a one-time purchase in the One-time tab of the Helpers window. Buying it starts placing its dock on a free tile of the map or an island, and the dock can be moved again later.</p>
+          <p>The robot flies to broken buttons and repairs them for free, and its levels make it repair faster. While you own it, insurance is no longer offered, but policies you already bought still pay out.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="press_arms">
+          <h3>Press Arms</h3>
+          <p>Press arms are bought in the Press Arms tab of the Helpers window. Each one is placed against a tile on the edge of the main map and hangs outside it.</p>
+          <p>An arm rests, then punches the button on that edge tile in a fast burst, then rests again. Levels shorten the rests and add hits and value, and Move places an arm somewhere else for free. The Workshop also gets rows for press arms.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="spider">
+          <h3>Spider Mech</h3>
+          <p>The Spider Mech is a one-time purchase in the One-time tab of the Helpers window. It walks around the main map on its own and presses every button it steps on or walks over.</p>
+          <p>Its levels raise what each step pays and how fast it walks.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="rebuild">
+          <h3>Ascension</h3>
+          <p>After many rebuilds, the Ascension button in the Rebuild window opens once you have earned enough Chips in total since the last ascension. An ascension pays Advanced Chips.</p>
+          <p>It resets everything a rebuild does and also your Chips, the Chip Lab and the Skill Tree. It keeps Advanced Chips, the Advanced Chip Lab, relics, diamonds, stats and achievements.</p>
+          <p>Every Advanced Chip you have ever earned raises all income and the Chips each rebuild gives, even after you spend it. Spend them in the Advanced Chip Lab tab of the Workshop, whose levels are never lost. Perk Storage, paid with Perk Dust, is also there and makes room for more perks.</p>
+          <p>Ascensions also unlock the highest coatings.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="mutators">
+          <h3>Mutators</h3>
+          <p>The Mutators button in the Rebuild window lets you choose a few optional rules, such as Hands Only or Hard Mode. Each one makes a run harder and raises the Chips it pays.</p>
+          <p>Your choice applies to the run that starts after your next rebuild or ascension and stays until you change it. Active mutators show in the effects strip.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="meteors">
+          <h3>Meteor showers</h3>
+          <p>A meteor shower is a rare weather that is announced with a countdown first. During it, fireballs hit random buttons.</p>
+          <p>Each hit pays coins but takes part of the button&#x27;s life, so a worn button can break. Insure or repair your worn buttons before the shower starts.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="islands">
+          <h3>Trait islands</h3>
+          <p>Once the main map is fully expanded in a run, Angry Island and Lazy Island go on sale in the Expansions window. When one of them is fully expanded too, Greedy Island or Crazy Island goes on sale next to it.</p>
+          <p>Every button on a trait island gets that island&#x27;s good and bad traits, which its window shows. Angry Island pays big with strong criticals but heats and wears buttons fast; Lazy Island favours automatic income over presses by hand; Greedy Island pays more but makes levels and coatings cost more; Crazy Island adds fast auto presses, chains and criticals with extra heat and wear.</p>
+          <p>A new trait island arrives covered in fog and grows with each expansion. Each one has its own Workshop row, and trait islands disappear at a rebuild.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="finale">
+          <h3>The Last Button</h3>
+          <p>At the very end of the game, The Last Button appears in the Giants tab of the Shop. It fills the whole main map, so the map must be fully expanded and cleared of every other button first.</p>
+          <p>Your first press of it by hand finishes the game; helpers, skills and auto presses do not count. Your time since the save began, online and offline, goes to the Last Button Speedrun leaderboard, where the shortest time wins.</p>
+          <p>Afterwards you can keep playing, and the button pays like any other. Only a new save can set a new time.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="offline">
+          <h3>Offline earnings</h3>
+          <p>While the game is closed, buttons with auto click keep pressing for part of their income, as long as the batteries can power them. Batteries keep filling and draining while you are away.</p>
+          <p>Short absences give nothing, and only a limited number of hours count; upgrades raise both the share and the hours.</p>
+          <p>When you return, the Welcome back window shows what was earned. The coins are already yours when it appears.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="shiny">
+          <h3>Shiny buttons</h3>
+          <p>Now and then a button bought from the Shop comes out shiny. Shiny buttons sparkle and earn much more than normal ones. Some upgrades and perks make shinies more likely.</p>
+          <p>A shiny is lost when you sell it or start a new run, but the shapes you have found shiny are remembered forever and marked in the Collection.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="store">
+          <h3>Diamond Store</h3>
+          <p>The gem button, or the O key, opens the Diamond Store. Diamonds are bought with real money and only spent on looks: frames, pet skins, island grounds, cables, sky bodies, cursors, press effects, click sounds, battery skins and theme bundles.</p>
+          <p>Nothing there makes the game easier, and every bonus in the game is reached by playing. A bundle gives every piece of its theme and never charges again for pieces you already own. Preview shows an item before you buy it.</p>
+          <p>Owned items are put on or taken off in the store; a frame is put on a button from that button&#x27;s window. The store needs an internet connection, and everything bought with diamonds is saved to your Steam account and comes back even if you reset your progress.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="leaderboards">
+          <h3>Leaderboards</h3>
+          <p>The ranking button, or the L key, opens the Leaderboards: lifetime earnings, rebuilds, total Chips, hours played and the Last Button speedrun. Switch between the top players and the players around you.</p>
+          <p>Leaderboards need Steam to be running. Scores are not sent from a save where cheating was detected.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="menu">
+          <h3>Menu, help and hotkeys</h3>
+          <p>Press Esc with no window open, or the menu button in the top right corner, to open the Menu: Resume, Settings, Help, Guide, What&#x27;s New and Quit game. The game keeps running while it is open.</p>
+          <p>Help lists the mouse controls and every hotkey. Hotkeys open windows: B Shop, U Upgrades, J Workshop, I Perks, O Diamond Store, G Daily, T Statistics, L Leaderboards, P Rebuild, M Expansions, V Overview and C Photo Mode. H hides or shows the interface, number keys use skills and Esc goes back. A hotkey does nothing while its feature is still locked.</p>
+          <p>A blinking red dot on a button means something new or ready waits behind it.</p>
+          <p>What&#x27;s New shows the notes of a new version once after an update, and Show me opens the window a note talks about. Quit game shows a summary of your session before you leave.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+        <article class="topic" id="settings">
+          <h3>Settings and saving</h3>
+          <p>Settings opens from the Menu. Main holds the save tools and the Activity log, Gameplay the game options, Graphics the screen mode, resolution, frame limit and quality, Sound the volumes and music, and Language the language of the game; Feedback sends a message to the developers.</p>
+          <p>On Gameplay you can switch the money text, scientific notation, the tutorial, the camera tour and play statistics on or off, and turn down particles, camera shake and flashes. Turning Show tutorial back on replays the introductions of everything you have unlocked. The camera tour glides over your map when you leave the game idle; any key or mouse move ends it.</p>
+          <p>The game saves on its own, briefly shows Saved and keeps the save in Steam Cloud. Copy File puts your save on the clipboard as text and Paste File loads such a text back after a preview; Load From Local loads the save file in the save folder, and Reset starts over after asking first.</p>
+          <p>On the first start the game asks whether you want to share play statistics; you can change your answer at any time on the Gameplay tab. The Activity log lists what happened in this session.</p>
+          <a class="to-top" href="#topics">Back to topics</a>
+        </article>
+      </div>
+     </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer class="site">
+    <span>© 2026 <a href="https://tiny-depth-studio.github.io/">Tiny Depth Studio</a> · <a href="mailto:tinydepthstudio@gmail.com">tinydepthstudio@gmail.com</a></span>
+    <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-of-service.html">Terms of Service</a></span>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Stylesheet for the generated landing page and the 404 page.
+"""Stylesheets for the generated landing page, the 404 page and the guide page.
 
 Calm, under the game's sky: a fixed blue-to-pale sky with soft cloud glows,
 navy text, one system sans stack, flat rounded buttons and white cards with
@@ -281,5 +281,42 @@ CSS = """
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .btn, .news-card, .shot { transition: none; }
+  }
+"""
+
+GUIDE_CSS = CSS + """
+  /* ---------- guide ---------- */
+  .toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0.5rem;
+    text-align: left;
+  }
+  .toc a {
+    display: block;
+    padding: 0.55rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: border-color 0.15s ease;
+  }
+  .toc a:hover { color: var(--ink); border-color: var(--sky-strong); }
+  .topics { display: grid; gap: 1rem; text-align: left; }
+  .topic {
+    padding: 1.3rem 1.4rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    scroll-margin-top: 5rem;
+  }
+  .topic h3 { font-size: 1.2rem; line-height: 1.3; }
+  .topic p { margin: 0.6rem 0 0; color: var(--ink-dim); font-size: 0.98rem; }
+  .topic .to-top { display: inline-block; margin-top: 0.8rem; font-size: 0.82rem; font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toc a { transition: none; }
   }
 """

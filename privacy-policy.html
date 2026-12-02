@@ -261,6 +261,7 @@
         <li><strong>Account data, diamond balances, play sessions and anti-cheat reports</strong> &mdash; for as long as your account exists, so that what you have bought stays with you. We delete them when you ask us to (see section 08).</li>
         <li><strong>IP addresses</strong> &mdash; removed from records of refused requests after 90 days.</li>
         <li><strong>Records of refused requests and account restrictions</strong> &mdash; as long as needed to prevent fraud and handle disputes about them.</li>
+        <li><strong>Purchase blocks of deleted accounts</strong> &mdash; a hash of the Steam ID with the block, until that Steam account signs in again (see section 08).</li>
         <li><strong>Purchase records and the diamond ledger</strong> &mdash; kept as long as required for accounting and consumer-protection purposes, including after your account data is deleted.</li>
         <li><strong>Analytics data and error reports</strong> &mdash; retained by GameAnalytics under its own retention schedule.</li>
         <li><strong>Leaderboard scores</strong> &mdash; held by Steam under Valve&rsquo;s own policy.</li>
@@ -272,7 +273,7 @@
       <h2><span class="num">08</span>Your Rights</h2>
       <p>Depending on where you live, you may have the right to access the data we hold about you, to have it corrected or deleted, to restrict or object to how we use it, to receive a copy in a portable format, and to withdraw consent you have given.</p>
       <p>To exercise any of these, email us at the address in section 12 and include your Steam ID so we can find your records. We will respond within 30 days. If you are in the EEA or the UK and are unhappy with our response, you may complain to your local data protection authority.</p>
-      <p>When you ask us to delete your data, we remove your Steam ID, profile name and country, your play sessions, anti-cheat reports and account restrictions, and the IP addresses and Steam IDs stored with refused requests. Purchase records and the diamond ledger cannot be deleted on request, because accounting and consumer-protection law requires us to keep them; we keep them without any link to your Steam account. If you play again afterwards, you start with a new account.</p>
+      <p>When you ask us to delete your data, we remove your Steam ID, profile name and country, your play sessions, anti-cheat reports and account restrictions, and the IP addresses and Steam IDs stored with refused requests. Purchase records and the diamond ledger cannot be deleted on request, because accounting and consumer-protection law requires us to keep them; we keep them without any link to your Steam account. One exception: if your account is blocked from buying diamonds because a purchase was charged back or refunded as fraud, we keep that block after deletion, stored only under a one-way hash of your Steam ID, not the Steam ID itself, so that deleting your data cannot be used to get around it. The block is applied again the next time that Steam account signs in, and the hash is then removed. If you play again afterwards, you start with a new account.</p>
     </section>
 
     <section>

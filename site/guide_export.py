@@ -8,8 +8,8 @@ source Tools/Localization/expansion.json holds the English names and bodies
 lines). Run this after the guide changes in the game, then build the site.
 
 Run:  python site/guide_export.py [path to the game repository]
-Without a path it looks for a sibling checkout named Button-Islands-Game or
-Clicker-Button-Game. Reads local files only.
+Without a path it looks for the sibling checkout Button-Islands-Game.
+Reads local files only.
 """
 
 import io
@@ -21,7 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "data", "guide.json")
-SIBLINGS = ["Button-Islands-Game", "Clicker-Button-Game"]
+SIBLINGS = ["Button-Islands-Game"]
 CONFIG = os.path.join("Assets", "_Game", "Data", "Guide", "GuideConfig.asset")
 TEXTS = os.path.join("Tools", "Localization", "expansion.json")
 

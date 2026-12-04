@@ -129,7 +129,7 @@ PAGE = """<!DOCTYPE html>
 <div class="wrap">
   <footer class="site">
     <span>© {year} <a href="{studio_url}">{developer}</a> · <a href="mailto:{email}">{email}</a></span>
-    <span>{updated}</span>
+    <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-of-service.html">Terms of Service</a>{updated}</span>
   </footer>
 </div>
 
@@ -166,6 +166,7 @@ NOT_FOUND = """<!DOCTYPE html>
 <div class="wrap">
   <footer class="site">
     <span>© {year} <a href="{studio_url}">{developer}</a> · <a href="mailto:{email}">{email}</a></span>
+    <span><a href="{site_url}privacy-policy.html">Privacy Policy</a> · <a href="{site_url}terms-of-service.html">Terms of Service</a></span>
   </footer>
 </div>
 
@@ -268,7 +269,7 @@ NEWS_BLOCK = """  <section class="block" id="news">
         <h2>Fresh off the grid</h2>
         <p class="block-dek">Pulled from the Steam announcements - this page rebuilds itself when a new one goes up.</p>
       </div>
-      <div class="news-grid">
+      <div class="card-grid">
 {news}
       </div>
       <div class="block-more"><a class="btn ghost" href="{news_hub}">All announcements on Steam</a></div>
@@ -277,8 +278,8 @@ NEWS_BLOCK = """  <section class="block" id="news">
   </section>
 """
 
-NEWS_CARD = """      <a class="news-card" href="{url}">
-        <span class="news-meta"><span>{date}</span><span>{feedlabel}</span></span>
+NEWS_CARD = """      <a class="card" href="{url}">
+        <span class="card-meta"><span>{date}</span><span>{feedlabel}</span></span>
         <h3>{title}</h3>
         <p>{excerpt}</p>
         <span class="more">Read on Steam →</span>
@@ -359,7 +360,7 @@ def load_data():
 def chips(app):
     values = []
     if app["store_live"] and app.get("is_free"):
-        values.append('<span class="chip free">Free to play</span>')
+        values.append('<span class="chip hot">Free to play</span>')
     if app.get("release_date"):
         released = app["release_date"]
         label = "Released {0}" if released[:1].isdigit() else "{0}"
@@ -383,11 +384,12 @@ def calls_to_action(app):
 
 
 def nav_links(has_news, has_media):
-    links = ['      <a href="player_guide_en.html">Guide</a>']
+    links = []
     if has_news:
         links.append('      <a href="#news">Updates</a>')
     if has_media:
         links.append('      <a href="#media">Screenshots</a>')
+    links.append('      <a href="#guide">Guide</a>')
     links.append('      <a href="#legal">Legal</a>')
     return "\n".join(links)
 
@@ -525,7 +527,7 @@ def main():
         chips=chips(app),
         news_block=news_block(data),
         year=datetime.datetime.fromtimestamp(newest, datetime.timezone.utc).year if newest else 2026,
-        updated="Updated " + stamp(newest) if newest else "",
+        updated=" · Updated " + stamp(newest) if newest else "",
         email=EMAIL,
         studio_url=STUDIO_URL,
     )

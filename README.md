@@ -23,7 +23,8 @@ python site/build_site.py                        # render every page, re-pin the
 | `site/build_site.py` | renders `index.html`, `404.html` (served by Pages for any missing path) and `player_guide_en.html`, and refreshes the Content-Security-Policy hash in `privacy-policy.html` and `terms-of-service.html`. Landing page and 404 page link to the guide. |
 | `site/extract.py` | copies the in-game guide into `data/guide.json`: topic order from the game's `Assets/_Game/Data/Guide/GuideConfig.asset`, English names and bodies from its `Tools/Localization/expansion.json` (`game.guide.<id>.name` / `.body`, one paragraph per line). Takes the game repository path; without one it looks for the sibling `Button-Islands-Game` checkout. |
 | `site/data/guide.json` | **generated, committed.** The guide topics `player_guide_en.html` shows, word for word the same as the game's Guide panel (every topic, also those the game still hides until their feature unlocks). |
-| `site/landing_style.py` | the landing page stylesheet (Clicker Ore's, recoloured to the Button Islands sky blue and button gold) and `GUIDE_CSS`, the same sheet plus the guide's topic list and cards. |
+| `site/base_style.py` | the studio's base stylesheet, the same file on every Tiny Depth Studio site (layout, type scale, top bar, hero, buttons, cards, grids, footer). Change it in all four site repositories together. |
+| `site/landing_style.py` | the Button Islands theme on top of the base (sky blue and button gold) and `GUIDE_CSS`, the same sheet plus the guide's topic list and cards. |
 
 ## Before and after launch
 

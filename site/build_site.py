@@ -13,8 +13,8 @@ The page ships no script at all. Its Content-Security-Policy allows only the
 one inline stylesheet (pinned by hash) and images from here and Steam's CDN.
 
 Also renders 404.html, which GitHub Pages serves for any missing path under
-this site, so its links are absolute, and guide.html, the game guide, from
-site/data/guide.json (copied from the game by site/guide_export.py).
+this site, so its links are absolute, and player_guide_en.html, the game guide, from
+site/data/guide.json (copied from the game by site/extract.py).
 
 Run:  python site/steam.py && python site/build_site.py
 """
@@ -38,7 +38,7 @@ import landing_style as style_module
 DATA = os.path.join(HERE, "data", "steam.json")
 PRELAUNCH = os.path.join(HERE, "data", "prelaunch.json")
 GUIDE_DATA = os.path.join(HERE, "data", "guide.json")
-GUIDE_OUT = os.path.join(ROOT, "guide.html")
+GUIDE_OUT = os.path.join(ROOT, "player_guide_en.html")
 OUT = os.path.join(ROOT, "index.html")
 NOT_FOUND_OUT = os.path.join(ROOT, "404.html")
 LEGAL_PAGES = ["privacy-policy.html", "terms-of-service.html"]
@@ -103,7 +103,7 @@ PAGE = """<!DOCTYPE html>
         <p class="block-dek">Every window, mechanic and feature of the game in plain words: the same guide the game shows in its Guide panel.</p>
       </div>
       <div class="legal-row">
-        <a class="btn" href="guide.html">Read the guide</a>
+        <a class="btn" href="player_guide_en.html">Read the guide</a>
       </div>
      </div>
     </div>
@@ -157,7 +157,7 @@ NOT_FOUND = """<!DOCTYPE html>
     <p class="lede">This page does not exist. It may have moved, or the link was mistyped.</p>
     <div class="hero-actions">
       <a class="btn" href="{site_url}">Back to {name}</a>
-      <a class="btn ghost" href="{site_url}guide.html">Game guide</a>
+      <a class="btn ghost" href="{site_url}player_guide_en.html">Game guide</a>
       <a class="btn ghost" href="{studio_url}">Tiny Depth Studio</a>
     </div>
   </div>
@@ -383,7 +383,7 @@ def calls_to_action(app):
 
 
 def nav_links(has_news, has_media):
-    links = ['      <a href="guide.html">Guide</a>']
+    links = ['      <a href="player_guide_en.html">Guide</a>']
     if has_news:
         links.append('      <a href="#news">Updates</a>')
     if has_media:
@@ -545,7 +545,7 @@ def main():
         app, topbar_cta,
         datetime.datetime.fromtimestamp(newest, datetime.timezone.utc).year if newest else 2026)
     stamp_legal_pages()
-    print("index.html ({0}): {1} news, {2} media tiles; guide.html: {3} topics".format(
+    print("index.html ({0}): {1} news, {2} media tiles; player_guide_en.html: {3} topics".format(
         "store" if app["store_live"] else "pre-launch",
         min(NEWS_SHOWN, len(news)), shots + (1 if data.get("trailer") else 0), guide_topics))
 

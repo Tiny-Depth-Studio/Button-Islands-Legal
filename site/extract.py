@@ -1,13 +1,13 @@
 """Copy the in-game guide into site/data/guide.json.
 
-The guide page (guide.html) shows the same topics, in the same order and with
+The guide page (player_guide_en.html) shows the same topics, in the same order and with
 the same English text as the Guide panel of the game. The game repository is
 the source: its GuideConfig asset holds the topic order, and the localization
 source Tools/Localization/expansion.json holds the English names and bodies
 (keys game.guide.<id>.name and game.guide.<id>.body, paragraphs split at new
 lines). Run this after the guide changes in the game, then build the site.
 
-Run:  python site/guide_export.py [path to the game repository]
+Run:  python site/extract.py [path to the game repository]
 Without a path it looks for the sibling checkout Button-Islands-Game.
 Reads local files only.
 """

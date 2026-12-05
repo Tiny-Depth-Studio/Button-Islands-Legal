@@ -1,0 +1,1120 @@
+{
+ "button-islands": {
+  "en": {
+   "short": "Buy block-shaped buttons, fit them onto a floating board and click them for cash. Harder shapes pay bigger multipliers. Coat buttons in 40 materials, let rabbits, drones and a repair robot work for you, ride out storms and meteor showers, and grow your board until the Last Button fits.",
+   "features": [
+    {
+     "lead": "More than 40 button shapes",
+     "text": "with rising multipliers. Packing them well is half the game."
+    },
+    {
+     "title": "7 islands",
+     "text": "The main board, the energy and battery islands, and four trait islands with rules of their own."
+    },
+    {
+     "title": "Special buttons",
+     "text": "Bombs, mirrors, piggy banks, totems, metronomes, fuses, solar panels and counters."
+    },
+    {
+     "lead": "Bonus tiles, lines, mosaics and patterns",
+     "text": "reward a well planned layout."
+    },
+    {
+     "lead": "122 upgrades, 66 perks and 6 active skills",
+     "text": ", plus a Workshop to shape your build."
+    },
+    {
+     "title": "Rebuild and ascend",
+     "text": "Start fresh with permanent bonuses from a skill tree and climb even higher."
+    },
+    {
+     "lead": "Shiny buttons, balloons, contracts, mutators and relics",
+     "text": "keep surprising you along the way."
+    },
+    {
+     "text": "Offline earnings, daily rewards, leaderboards and 77 achievements."
+    }
+   ]
+  },
+  "tr": {
+   "short": "Blok şeklindeki butonları satın al, yüzen tahtana yerleştir ve tıklayarak para kazan. Şekil zorlaştıkça çarpan büyür. Butonları 40 malzemeyle kapla, tavşanları, dronları ve tamir robotunu çalıştır, fırtınaları ve meteor yağmurlarını atlat, tahtanı Son Buton sığana dek büyüt.",
+   "features": [
+    {
+     "lead": "40'den fazla buton şekli",
+     "text": ", her biri daha yüksek çarpanla. Onları iyi yerleştirmek oyunun yarısı."
+    },
+    {
+     "title": "7 ada",
+     "text": "Ana tahta, enerji ve pil adaları ve kendi kuralları olan dört özellik adası."
+    },
+    {
+     "title": "Özel butonlar",
+     "text": "Bombalar, aynalar, kumbaralar, totemler, metronomlar, sigortalar, güneş panelleri ve sayaçlar."
+    },
+    {
+     "lead": "Bonus kareler, sıralar, mozaikler ve desenler",
+     "text": "iyi planlanmış bir yerleşimi ödüllendirir."
+    },
+    {
+     "lead": "122 geliştirme, 66 perk ve 6 aktif yetenek",
+     "text": ", üstüne düzenini şekillendirmen için bir Atölye."
+    },
+    {
+     "title": "Yeniden kur ve yüksel",
+     "text": "Yetenek ağacının kalıcı bonuslarıyla sıfırdan başla ve daha da yükseğe tırman."
+    },
+    {
+     "lead": "Parlak butonlar, balonlar, kontratlar, mutatörler ve kalıntılar",
+     "text": "yol boyunca seni şaşırtmaya devam eder."
+    },
+    {
+     "text": "Çevrimdışı kazanç, günlük ödüller, liderlik tabloları ve 77 başarım."
+    }
+   ]
+  },
+  "fr": {
+   "short": "Achète des boutons en forme de blocs, pose-les sur un plateau flottant et clique pour t'enrichir. Plus la forme est retorse, plus elle rapporte. Recouvre-les de 40 matériaux, fais bosser lapins, drones et robot réparateur, brave orages et météores, et agrandis ton plateau jusqu'au Dernier Bouton.",
+   "features": [
+    {
+     "lead": "Plus de 40 formes de boutons",
+     "text": "aux multiplicateurs croissants. Bien les agencer, c'est déjà la moitié du jeu."
+    },
+    {
+     "title": "7 îles",
+     "text": "Le plateau principal, les îles d'énergie et de batteries, et quatre îles à particularités, chacune avec ses propres règles."
+    },
+    {
+     "title": "Boutons spéciaux",
+     "text": "Bombes, miroirs, tirelires, totems, métronomes, fusibles, panneaux solaires et compteurs."
+    },
+    {
+     "lead": "Cases bonus, lignes, mosaïques et motifs",
+     "text": "récompensent une disposition bien pensée."
+    },
+    {
+     "lead": "122 améliorations, 66 atouts et 6 compétences actives",
+     "text": ", plus un Atelier pour façonner ton build."
+    },
+    {
+     "title": "Reconstruis et élève-toi",
+     "text": "Repars de zéro avec des bonus permanents tirés d'un arbre de compétences et grimpe encore plus haut."
+    },
+    {
+     "lead": "Boutons brillants, ballons, contrats, mutateurs et reliques",
+     "text": "te réservent des surprises tout au long du chemin."
+    },
+    {
+     "text": "Gains hors ligne, récompenses quotidiennes, classements et 77 succès."
+    }
+   ]
+  },
+  "it": {
+   "short": "Compra pulsanti a blocchi, sistemali su una plancia fluttuante e cliccali per fare soldi. Forme più difficili, moltiplicatori più alti. Rivestili con 40 materiali, fai lavorare conigli, droni e un robot riparatore, sfida tempeste e meteore e allarga la plancia finché non ci sta l'Ultimo Pulsante.",
+   "features": [
+    {
+     "lead": "Più di 40 forme di pulsanti",
+     "text": "con moltiplicatori crescenti. Incastrarle bene è metà del gioco."
+    },
+    {
+     "title": "7 isole",
+     "text": "La plancia principale, le isole dell'energia e delle batterie e quattro isole speciali con regole tutte loro."
+    },
+    {
+     "title": "Pulsanti speciali",
+     "text": "Bombe, specchi, salvadanai, totem, metronomi, fusibili, pannelli solari e contatori."
+    },
+    {
+     "lead": "Caselle bonus, linee, mosaici e motivi",
+     "text": "premiano una disposizione ben pianificata."
+    },
+    {
+     "lead": "122 potenziamenti, 66 perk e 6 abilità attive",
+     "text": ", più un'Officina per plasmare la tua build."
+    },
+    {
+     "title": "Ricostruisci e ascendi",
+     "text": "Ricomincia da capo con bonus permanenti da un albero delle abilità e sali ancora più in alto."
+    },
+    {
+     "lead": "Pulsanti scintillanti, palloncini, contratti, mutatori e reliquie",
+     "text": "continuano a sorprenderti lungo il cammino."
+    },
+    {
+     "text": "Guadagni offline, ricompense giornaliere, classifiche e 77 obiettivi."
+    }
+   ]
+  },
+  "de": {
+   "short": "Kauf Knöpfe in Blockform, setz sie auf ein schwebendes Brett und klick sie für Geld. Kniffligere Formen zahlen mehr. Überzieh sie mit 40 Materialien, lass Hasen, Drohnen und einen Reparaturroboter für dich drücken, trotze Stürmen und Meteorschauern und bau dein Brett aus, bis der Letzte Knopf passt.",
+   "features": [
+    {
+     "lead": "Mehr als 40 Knopfformen",
+     "text": "mit steigenden Multiplikatoren. Sie geschickt zu verstauen ist schon das halbe Spiel."
+    },
+    {
+     "title": "7 Inseln",
+     "text": "Das Hauptbrett, die Energie- und die Batterieinsel sowie vier Eigenschaftsinseln mit ganz eigenen Regeln."
+    },
+    {
+     "title": "Spezialknöpfe",
+     "text": "Bomben, Spiegel, Sparschweine, Totems, Metronome, Sicherungen, Solarpaneele und Zähler."
+    },
+    {
+     "lead": "Bonusfelder, Linien, Mosaike und Muster",
+     "text": "belohnen ein gut geplantes Layout."
+    },
+    {
+     "lead": "122 Upgrades, 66 Perks und 6 aktive Fähigkeiten",
+     "text": ", dazu eine Werkstatt, in der du deinen Build formst."
+    },
+    {
+     "title": "Neuaufbau und Aufstieg",
+     "text": "Fang mit dauerhaften Boni aus einem Fähigkeitenbaum neu an und steig noch höher hinauf."
+    },
+    {
+     "lead": "Glänzende Knöpfe, Ballons, Aufträge, Mutatoren und Relikte",
+     "text": "sorgen unterwegs immer wieder für Überraschungen."
+    },
+    {
+     "text": "Offline-Einnahmen, tägliche Belohnungen, Bestenlisten und 77 Erfolge."
+    }
+   ]
+  },
+  "es": {
+   "short": "Compra botones con forma de bloque, colócalos en un tablero flotante y haz clic para ganar dinero. Las formas difíciles pagan más. Recúbrelos con 40 materiales, pon a trabajar a conejos, drones y un robot reparador, aguanta tormentas y meteoritos y amplía tu tablero hasta que quepa el Último Botón.",
+   "features": [
+    {
+     "lead": "Más de 40 formas de botón",
+     "text": "con multiplicadores crecientes. Encajarlas bien es la mitad del juego."
+    },
+    {
+     "title": "7 islas",
+     "text": "El tablero principal, las islas de energía y de baterías, y cuatro islas con rasgos propios, cada una con sus reglas."
+    },
+    {
+     "title": "Botones especiales",
+     "text": "Bombas, espejos, huchas, tótems, metrónomos, fusibles, paneles solares y contadores."
+    },
+    {
+     "lead": "Casillas de bonificación, líneas, mosaicos y patrones",
+     "text": "premian una distribución bien pensada."
+    },
+    {
+     "lead": "122 mejoras, 66 ventajas y 6 habilidades activas",
+     "text": ", además de un Taller para dar forma a tu build."
+    },
+    {
+     "title": "Reconstruye y asciende",
+     "text": "Empieza de cero con bonificaciones permanentes de un árbol de habilidades y llega aún más alto."
+    },
+    {
+     "lead": "Botones brillantes, globos, contratos, mutadores y reliquias",
+     "text": "te sorprenderán por el camino."
+    },
+    {
+     "text": "Ganancias sin conexión, recompensas diarias, clasificaciones y 77 logros."
+    }
+   ]
+  },
+  "es_la": {
+   "short": "Compra botones con forma de bloque, colócalos en un tablero flotante y haz clic para ganar dinero. Las formas difíciles pagan más. Recúbrelos de 40 materiales, pon a trabajar a conejos, drones y un robot reparador, resiste tormentas y meteoritos y amplía tu tablero hasta que quepa el Último Botón.",
+   "features": [
+    {
+     "lead": "Más de 40 formas de botón",
+     "text": "con multiplicadores crecientes. Acomodarlas bien es la mitad del juego."
+    },
+    {
+     "title": "7 islas",
+     "text": "El tablero principal, las islas de energía y de baterías, y cuatro islas con rasgos propios, cada una con sus reglas."
+    },
+    {
+     "title": "Botones especiales",
+     "text": "Bombas, espejos, alcancías, tótems, metrónomos, fusibles, paneles solares y contadores."
+    },
+    {
+     "lead": "Casillas de bonificación, líneas, mosaicos y patrones",
+     "text": "premian una distribución bien pensada."
+    },
+    {
+     "lead": "122 mejoras, 66 ventajas y 6 habilidades activas",
+     "text": ", además de un Taller para darle forma a tu build."
+    },
+    {
+     "title": "Reconstruye y asciende",
+     "text": "Empieza de cero con bonificaciones permanentes de un árbol de habilidades y llega todavía más alto."
+    },
+    {
+     "lead": "Botones brillantes, globos, contratos, mutadores y reliquias",
+     "text": "te sorprenderán a lo largo del camino."
+    },
+    {
+     "text": "Ganancias sin conexión, recompensas diarias, tablas de clasificación y 77 logros."
+    }
+   ]
+  },
+  "pt": {
+   "short": "Compra botões em forma de bloco, encaixa-os num tabuleiro flutuante e clica para lucrar. Formas difíceis pagam multiplicadores maiores. Reveste-os com 40 materiais, põe coelhos, drones e um robô de reparação a trabalhar por ti, enfrenta tempestades e meteoros e cresce até caber o Último Botão.",
+   "features": [
+    {
+     "lead": "Mais de 40 formas de botão",
+     "text": "com multiplicadores cada vez maiores. Encaixá-las bem é meio jogo."
+    },
+    {
+     "title": "7 ilhas",
+     "text": "O tabuleiro principal, as ilhas da energia e das baterias e quatro ilhas especiais com regras próprias."
+    },
+    {
+     "title": "Botões especiais",
+     "text": "Bombas, espelhos, mealheiros, totens, metrónomos, fusíveis, painéis solares e contadores."
+    },
+    {
+     "lead": "Casas bónus, linhas, mosaicos e padrões",
+     "text": "recompensam uma disposição bem pensada."
+    },
+    {
+     "lead": "122 melhorias, 66 vantagens e 6 habilidades ativas",
+     "text": ", e ainda uma Oficina para moldar a tua build."
+    },
+    {
+     "title": "Reconstrói e ascende",
+     "text": "Recomeça do zero com bónus permanentes de uma árvore de competências e chega ainda mais alto."
+    },
+    {
+     "lead": "Botões brilhantes, balões, contratos, mutadores e relíquias",
+     "text": "surpreendem-te a cada passo."
+    },
+    {
+     "text": "Ganhos offline, recompensas diárias, tabelas de classificação e 77 conquistas."
+    }
+   ]
+  },
+  "pt_br": {
+   "short": "Compre botões em forma de bloco, encaixe-os num tabuleiro flutuante e clique para faturar. Formas difíceis pagam multiplicadores maiores. Revista-os com 40 materiais, deixe coelhos, drones e um robô de conserto trabalharem por você, encare tempestades e meteoros e cresça até o Último Botão caber.",
+   "features": [
+    {
+     "lead": "Mais de 40 formatos de botão",
+     "text": "com multiplicadores crescentes. Encaixá-los bem é metade do jogo."
+    },
+    {
+     "title": "7 ilhas",
+     "text": "O tabuleiro principal, as ilhas de energia e de bateria e quatro ilhas especiais com regras próprias."
+    },
+    {
+     "title": "Botões especiais",
+     "text": "Bombas, espelhos, cofrinhos, totens, metrônomos, fusíveis, painéis solares e contadores."
+    },
+    {
+     "lead": "Casas bônus, linhas, mosaicos e padrões",
+     "text": "recompensam um layout bem planejado."
+    },
+    {
+     "lead": "122 melhorias, 66 vantagens e 6 habilidades ativas",
+     "text": ", além de uma Oficina para moldar sua build."
+    },
+    {
+     "title": "Reconstrua e ascenda",
+     "text": "Recomece do zero com bônus permanentes da árvore de habilidades e chegue ainda mais alto."
+    },
+    {
+     "lead": "Botões brilhantes, balões, contratos, mutadores e relíquias",
+     "text": "surpreendem você a cada passo."
+    },
+    {
+     "text": "Ganhos offline, recompensas diárias, rankings e 77 conquistas."
+    }
+   ]
+  },
+  "nl": {
+   "short": "Koop blokvormige knoppen, pas ze op een zwevend bord en klik ze voor geld. Lastigere vormen leveren hogere multipliers op. Coat ze in 40 materialen, laat konijnen, drones en een reparatierobot voor je werken, trotseer stormen en meteorenregens en laat je bord groeien tot de Laatste Knop past.",
+   "features": [
+    {
+     "lead": "Meer dan 40 knopvormen",
+     "text": "met steeds hogere multipliers. Ze slim inpassen is het halve werk."
+    },
+    {
+     "title": "7 eilanden",
+     "text": "Het hoofdbord, het energie- en het batterij-eiland en vier speciale eilanden met hun eigen regels."
+    },
+    {
+     "title": "Speciale knoppen",
+     "text": "Bommen, spiegels, spaarvarkens, totems, metronomen, zekeringen, zonnepanelen en tellers."
+    },
+    {
+     "lead": "Bonusvakken, lijnen, mozaïeken en patronen",
+     "text": "belonen een goed doordachte indeling."
+    },
+    {
+     "lead": "122 upgrades, 66 perks en 6 actieve vaardigheden",
+     "text": ", plus een Werkplaats om je build vorm te geven."
+    },
+    {
+     "title": "Herbouw en stijg op",
+     "text": "Begin opnieuw met permanente bonussen uit een vaardigheidsboom en klim nog hoger."
+    },
+    {
+     "lead": "Glimmende knoppen, ballonnen, contracten, mutators en relikwieën",
+     "text": "blijven je onderweg verrassen."
+    },
+    {
+     "text": "Offline verdiensten, dagelijkse beloningen, ranglijsten en 77 prestaties."
+    }
+   ]
+  },
+  "da": {
+   "short": "Køb blokformede knapper, få dem til at passe på en svævende plade, og klik for penge. Sværere former giver større multiplikatorer. Belæg dem med 40 materialer, lad kaniner, droner og en reparationsrobot arbejde for dig, trods storme og meteorregn, og udvid pladen, til den Sidste Knap får plads.",
+   "features": [
+    {
+     "lead": "Over 40 knapformer",
+     "text": "med stigende multiplikatorer. At pakke dem godt er det halve af spillet."
+    },
+    {
+     "title": "7 øer",
+     "text": "Hovedpladen, energi- og batteriøerne og fire særlige øer med deres egne regler."
+    },
+    {
+     "title": "Specialknapper",
+     "text": "Bomber, spejle, sparegrise, totemer, metronomer, sikringer, solpaneler og tællere."
+    },
+    {
+     "lead": "Bonusfelter, linjer, mosaikker og mønstre",
+     "text": "belønner et gennemtænkt layout."
+    },
+    {
+     "lead": "122 opgraderinger, 66 perks og 6 aktive evner",
+     "text": "plus et Værksted til at forme dit build."
+    },
+    {
+     "title": "Genopbyg og stig op",
+     "text": "Start forfra med permanente bonusser fra et færdighedstræ, og nå endnu højere."
+    },
+    {
+     "lead": "Skinnende knapper, balloner, kontrakter, mutatorer og relikvier",
+     "text": "bliver ved med at overraske dig undervejs."
+    },
+    {
+     "text": "Offline indtjening, daglige belønninger, ranglister og 77 præstationer."
+    }
+   ]
+  },
+  "no": {
+   "short": "Kjøp blokkformede knapper, pass dem inn på et svevende brett og klikk inn penger. Vanskeligere former gir større multiplikatorer. Belegg dem med 40 materialer, la kaniner, droner og en reparasjonsrobot jobbe for deg, stå imot stormer og meteorregn og bygg ut brettet til den Siste Knappen får plass.",
+   "features": [
+    {
+     "lead": "Over 40 knappeformer",
+     "text": "med stigende multiplikatorer. Å pakke dem godt er halve spillet."
+    },
+    {
+     "title": "7 øyer",
+     "text": "Hovedbrettet, energi- og batteriøyene og fire spesielle øyer med egne regler."
+    },
+    {
+     "title": "Spesialknapper",
+     "text": "Bomber, speil, sparegriser, totemer, metronomer, sikringer, solcellepaneler og tellere."
+    },
+    {
+     "lead": "Bonusruter, linjer, mosaikker og mønstre",
+     "text": "belønner et godt planlagt oppsett."
+    },
+    {
+     "lead": "122 oppgraderinger, 66 fordeler og 6 aktive evner",
+     "text": ", pluss et Verksted der du former builden din."
+    },
+    {
+     "title": "Bygg på nytt og stig opp",
+     "text": "Start på nytt med permanente bonuser fra et ferdighetstre og klatre enda høyere."
+    },
+    {
+     "lead": "Skinnende knapper, ballonger, kontrakter, mutatorer og relikvier",
+     "text": "fortsetter å overraske deg underveis."
+    },
+    {
+     "text": "Inntekt frakoblet, daglige belønninger, ledertavler og 77 prestasjoner."
+    }
+   ]
+  },
+  "sv": {
+   "short": "Köp blockformade knappar, passa in dem på en svävande spelplan och klicka fram pengar. Svårare former ger större multiplikatorer. Belägg dem med 40 material, låt kaniner, drönare och en reparationsrobot jobba åt dig, trotsa stormar och meteorregn och bygg ut planen tills den Sista Knappen ryms.",
+   "features": [
+    {
+     "lead": "Över 40 knappformer",
+     "text": "med stigande multiplikatorer. Att packa dem smart är halva spelet."
+    },
+    {
+     "title": "7 öar",
+     "text": "Huvudplanen, energi- och batteriöarna och fyra särskilda öar med egna regler."
+    },
+    {
+     "title": "Specialknappar",
+     "text": "Bomber, speglar, spargrisar, totem, metronomer, säkringar, solpaneler och räknare."
+    },
+    {
+     "lead": "Bonusrutor, linjer, mosaiker och mönster",
+     "text": "belönar en genomtänkt layout."
+    },
+    {
+     "lead": "122 uppgraderingar, 66 fördelar och 6 aktiva förmågor",
+     "text": ", plus en Verkstad där du formar ditt bygge."
+    },
+    {
+     "title": "Bygg om och stig upp",
+     "text": "Börja om med permanenta bonusar från ett färdighetsträd och klättra ännu högre."
+    },
+    {
+     "lead": "Glänsande knappar, ballonger, kontrakt, mutatorer och reliker",
+     "text": "fortsätter att överraska dig längs vägen."
+    },
+    {
+     "text": "Intäkter offline, dagliga belöningar, topplistor och 77 prestationer."
+    }
+   ]
+  },
+  "fi": {
+   "short": "Osta palikkanappeja, sovita ne leijuvalle laudalle ja klikkaa niistä rahaa. Vaikeammat muodot maksavat isompia kertoimia. Pinnoita napit 40 materiaalilla, anna kanien, droonien ja korjausrobotin tehdä työt puolestasi, kestä myrskyt ja meteorisateet ja kasvata lautaa, kunnes Viimeinen Nappi mahtuu.",
+   "features": [
+    {
+     "lead": "Yli 40 nappimuotoa",
+     "text": "yhä suuremmin kertoimin. Taitava pakkaaminen on puoli peliä."
+    },
+    {
+     "title": "7 saarta",
+     "text": "Päälauta, energia- ja akkusaaret sekä neljä erikoissaarta omine sääntöineen."
+    },
+    {
+     "title": "Erikoisnapit",
+     "text": "Pommit, peilit, säästöpossut, toteemit, metronomit, sulakkeet, aurinkopaneelit ja laskurit."
+    },
+    {
+     "lead": "Bonusruudut, linjat, mosaiikit ja kuviot",
+     "text": "palkitsevat hyvin suunnitellusta asettelusta."
+    },
+    {
+     "lead": "122 päivitystä, 66 kykyä ja 6 aktiivista taitoa",
+     "text": "sekä Työpaja, jossa muokkaat buildisi omaksesi."
+    },
+    {
+     "title": "Rakenna uudelleen ja nouse",
+     "text": "Aloita alusta taitopuun pysyvien bonusten kera ja kiipeä vielä korkeammalle."
+    },
+    {
+     "lead": "Kiiltävät napit, ilmapallot, sopimukset, mutaattorit ja reliikit",
+     "text": "yllättävät sinut yhä uudelleen matkan varrella."
+    },
+    {
+     "text": "Offline-tuotto, päivittäiset palkinnot, tulostaulukot ja 77 saavutusta."
+    }
+   ]
+  },
+  "pl": {
+   "short": "Kupuj przyciski w kształcie klocków, upychaj je na latającej planszy i klikaj dla kasy. Trudniejsze kształty dają większe mnożniki. Pokrywaj je 40 materiałami, niech króliki, drony i robot naprawczy pracują za ciebie, przetrwaj burze i meteory i rozbudowuj planszę, aż zmieści się Ostatni Przycisk.",
+   "features": [
+    {
+     "lead": "Ponad 40 kształtów przycisków",
+     "text": "z rosnącymi mnożnikami. Dobre upakowanie to połowa gry."
+    },
+    {
+     "title": "7 wysp",
+     "text": "Główna plansza, wyspy energii i baterii oraz cztery wyspy specjalne z własnymi zasadami."
+    },
+    {
+     "title": "Przyciski specjalne",
+     "text": "Bomby, lustra, skarbonki, totemy, metronomy, bezpieczniki, panele słoneczne i liczniki."
+    },
+    {
+     "lead": "Pola bonusowe, linie, mozaiki i wzory",
+     "text": "nagradzają przemyślany układ."
+    },
+    {
+     "lead": "122 ulepszeń, 66 perków i 6 aktywnych umiejętności",
+     "text": "oraz Warsztat, w którym dopracujesz swój build."
+    },
+    {
+     "title": "Odbuduj i wznieś się",
+     "text": "Zacznij od nowa ze stałymi bonusami z drzewka umiejętności i wespnij się jeszcze wyżej."
+    },
+    {
+     "lead": "Błyszczące przyciski, balony, kontrakty, mutatory i relikwie",
+     "text": "wciąż zaskakują cię po drodze."
+    },
+    {
+     "text": "Zarobki offline, codzienne nagrody, rankingi i 77 osiągnięć."
+    }
+   ]
+  },
+  "cs": {
+   "short": "Kupuj tlačítka ve tvaru kostek, skládej je na létající desku a klikej pro peníze. Těžší tvary platí víc. Potáhni je 40 materiály, nech za sebe makat králíky, drony a opravářského robota, přečkej bouře i meteorické roje a rozšiřuj desku, dokud se na ni nevejde Poslední tlačítko.",
+   "features": [
+    {
+     "lead": "Víc než 40 tvarů tlačítek",
+     "text": "s rostoucími násobiči. Dobré poskládání je půlka hry."
+    },
+    {
+     "title": "7 ostrovů",
+     "text": "Hlavní deska, energetický a bateriový ostrov a čtyři ostrovy vlastností s vlastními pravidly."
+    },
+    {
+     "title": "Speciální tlačítka",
+     "text": "Bomby, zrcadla, prasátka, totemy, metronomy, pojistky, solární panely a počítadla."
+    },
+    {
+     "lead": "Bonusová políčka, řady, mozaiky a vzory",
+     "text": "odmění dobře promyšlené rozložení."
+    },
+    {
+     "lead": "122 vylepšení, 66 perků a 6 aktivních schopností",
+     "text": "a k tomu Dílna, kde si vyladíš svůj build."
+    },
+    {
+     "title": "Přestavba a vzestup",
+     "text": "Začni znovu s trvalými bonusy ze stromu schopností a vyšplhej ještě výš."
+    },
+    {
+     "lead": "Lesklá tlačítka, balóny, zakázky, mutátory a relikvie",
+     "text": "tě budou cestou pořád překvapovat."
+    },
+    {
+     "text": "Výdělek offline, denní odměny, žebříčky a 77 úspěchů."
+    }
+   ]
+  },
+  "hu": {
+   "short": "Vegyél blokkformájú gombokat, illeszd őket egy lebegő táblára, és kattints a pénzért. A nehezebb formák többet fizetnek. Vond be őket 40 anyaggal, dolgoztass nyulakat, drónokat és javítórobotot, vészeld át a viharokat és meteorzáporokat, és növeld a táblát, amíg az Utolsó Gomb is elfér rajta.",
+   "features": [
+    {
+     "lead": "Több mint 40 gombforma",
+     "text": "egyre nagyobb szorzókkal. A jó elrendezés a játék fele."
+    },
+    {
+     "title": "7 sziget",
+     "text": "A fő tábla, az energia- és az akkusziget, valamint négy tulajdonságsziget saját szabályokkal."
+    },
+    {
+     "title": "Különleges gombok",
+     "text": "Bombák, tükrök, malacperselyek, totemek, metronómok, biztosítékok, napelemek és számlálók."
+    },
+    {
+     "lead": "Bónuszmezők, sorok, mozaikok és minták",
+     "text": "jutalmazzák a jól átgondolt elrendezést."
+    },
+    {
+     "lead": "122 fejlesztés, 66 képesség és 6 aktív készség",
+     "text": ", plusz egy Műhely, ahol a saját buildedet formálhatod."
+    },
+    {
+     "title": "Újjáépítés és felemelkedés",
+     "text": "Kezdd újra egy készségfa állandó bónuszaival, és juss még magasabbra."
+    },
+    {
+     "lead": "Csillogó gombok, léggömbök, szerződések, mutátorok és ereklyék",
+     "text": "tartogatnak meglepetéseket útközben."
+    },
+    {
+     "text": "Offline bevétel, napi jutalmak, ranglisták és 77 teljesítmény."
+    }
+   ]
+  },
+  "ro": {
+   "short": "Cumpără butoane în formă de blocuri, potrivește-le pe o tablă plutitoare și dă clic pentru bani. Formele grele plătesc mai mult. Îmbracă-le în 40 de materiale, pune la treabă iepuri, drone și un robot de reparații, înfruntă furtuni și ploi de meteoriți și extinde tabla până încape Ultimul Buton.",
+   "features": [
+    {
+     "lead": "Peste 40 de forme de butoane",
+     "text": "cu multiplicatori tot mai mari. O așezare bună înseamnă jumătate din joc."
+    },
+    {
+     "title": "7 insule",
+     "text": "Tabla principală, insulele de energie și de baterii și patru insule cu trăsături, fiecare cu regulile ei."
+    },
+    {
+     "title": "Butoane speciale",
+     "text": "Bombe, oglinzi, pușculițe, toteme, metronoame, siguranțe, panouri solare și contoare."
+    },
+    {
+     "lead": "Căsuțele bonus, liniile, mozaicurile și modelele",
+     "text": "răsplătesc o așezare bine gândită."
+    },
+    {
+     "lead": "122 de îmbunătățiri, 66 de avantaje și 6 abilități active",
+     "text": ", plus un Atelier în care îți modelezi build-ul."
+    },
+    {
+     "title": "Reconstruiește și înalță-te",
+     "text": "Ia-o de la capăt cu bonusuri permanente din arborele abilităților și urcă și mai sus."
+    },
+    {
+     "lead": "Butoane strălucitoare, baloane, contracte, mutatori și relicve",
+     "text": "te surprind la tot pasul."
+    },
+    {
+     "text": "Câștiguri offline, recompense zilnice, clasamente și 77 de realizări."
+    }
+   ]
+  },
+  "bg": {
+   "short": "Купувай бутони с форма на блокчета, нареждай ги на летящо поле и кликай за пари. По-сложните форми носят повече. Покривай ги с 40 материала, остави зайци, дронове и ремонтен робот да работят за теб, преживей бури и метеоритни дъждове и разширявай полето, докато се побере Последният бутон.",
+   "features": [
+    {
+     "lead": "Над 40 форми на бутони",
+     "text": "с растящи множители. Доброто подреждане е половината игра."
+    },
+    {
+     "title": "7 острова",
+     "text": "Главното поле, енергийният и батерийният остров и четири острова с особености, всеки със свои правила."
+    },
+    {
+     "title": "Специални бутони",
+     "text": "Бомби, огледала, касички, тотеми, метрономи, предпазители, слънчеви панели и броячи."
+    },
+    {
+     "lead": "Бонус полета, линии, мозайки и шарки",
+     "text": "възнаграждават добре обмисленото подреждане."
+    },
+    {
+     "lead": "122 подобрения, 66 перка и 6 активни умения",
+     "text": ", плюс Работилница, в която оформяш своя билд."
+    },
+    {
+     "title": "Изгради наново и се издигни",
+     "text": "Започни отначало с постоянни бонуси от дървото на уменията и стигни още по-високо."
+    },
+    {
+     "lead": "Лъскави бутони, балони, договори, мутатори и реликви",
+     "text": "те изненадват по целия път."
+    },
+    {
+     "text": "Офлайн печалба, дневни награди, класации и 77 постижения."
+    }
+   ]
+  },
+  "el": {
+   "short": "Αγόρασε κουμπιά-τουβλάκια, χώρεσέ τα σε ιπτάμενο ταμπλό και κάνε κλικ για λεφτά. Τα δύσκολα σχήματα πληρώνουν πιο πολύ. Επίστρωσέ τα με 40 υλικά, βάλε κουνέλια, drones κι ένα ρομπότ επισκευής να δουλεύουν, άντεξε θύελλες και μετεωρίτες και μεγάλωσε το ταμπλό ώσπου να χωρέσει το Τελευταίο Κουμπί.",
+   "features": [
+    {
+     "lead": "Πάνω από 40 σχήματα κουμπιών",
+     "text": "με αυξανόμενους πολλαπλασιαστές. Το σωστό στρίμωγμα είναι το μισό παιχνίδι."
+    },
+    {
+     "title": "7 νησιά",
+     "text": "Το κεντρικό ταμπλό, τα νησιά ενέργειας και μπαταριών και τέσσερα νησιά ιδιοτήτων με δικούς τους κανόνες."
+    },
+    {
+     "title": "Ειδικά κουμπιά",
+     "text": "Βόμβες, καθρέφτες, κουμπαράδες, τοτέμ, μετρονόμοι, ασφάλειες, ηλιακά πάνελ και μετρητές."
+    },
+    {
+     "lead": "Πλακίδια μπόνους, γραμμές, μωσαϊκά και μοτίβα",
+     "text": "ανταμείβουν μια καλά σχεδιασμένη διάταξη."
+    },
+    {
+     "lead": "122 αναβαθμίσεις, 66 πλεονεκτήματα και 6 ενεργές ικανότητες",
+     "text": ", μαζί με ένα Συνεργείο για να στήσεις το δικό σου build."
+    },
+    {
+     "title": "Ξαναχτίσε και ανελίξου",
+     "text": "Ξεκίνα από την αρχή με μόνιμα μπόνους από ένα δέντρο δεξιοτήτων και ανέβα ακόμα πιο ψηλά."
+    },
+    {
+     "lead": "Γυαλιστερά κουμπιά, μπαλόνια, συμβόλαια, μεταλλάκτες και κειμήλια",
+     "text": "σε εκπλήσσουν σε κάθε βήμα."
+    },
+    {
+     "text": "Κέρδη εκτός σύνδεσης, καθημερινές ανταμοιβές, πίνακες κατάταξης και 77 επιτεύγματα."
+    }
+   ]
+  },
+  "ru": {
+   "short": "Покупай кнопки-фигуры, собирай их на парящем поле и кликай ради денег. Чем сложнее фигура, тем выше множитель. Покрывай кнопки 40 материалами, пусть кролики, дроны и робот-ремонтник работают на тебя, пережидай грозы и метеоритные дожди и расширяй поле, пока на нём не уместится Последняя кнопка.",
+   "features": [
+    {
+     "lead": "Больше 40 фигур кнопок",
+     "text": "с растущими множителями. Плотная укладка — половина игры."
+    },
+    {
+     "title": "7 островов",
+     "text": "Главное поле, острова энергии и батарей и четыре острова с особыми свойствами и своими правилами."
+    },
+    {
+     "title": "Особые кнопки",
+     "text": "Бомбы, зеркала, копилки, тотемы, метрономы, предохранители, солнечные панели и счётчики."
+    },
+    {
+     "lead": "Бонусные клетки, линии, мозаики и узоры",
+     "text": "вознаграждают продуманную раскладку."
+    },
+    {
+     "lead": "122 улучшений, 66 перков и 6 активных навыков",
+     "text": ", а также Мастерская для настройки билда."
+    },
+    {
+     "title": "Перестрой и вознесись",
+     "text": "Начни заново с постоянными бонусами из дерева навыков и поднимись ещё выше."
+    },
+    {
+     "lead": "Блестящие кнопки, воздушные шары, контракты, мутаторы и реликвии",
+     "text": "не дадут заскучать."
+    },
+    {
+     "text": "Офлайн-доход, ежедневные награды, таблицы лидеров и 77 достижений."
+    }
+   ]
+  },
+  "uk": {
+   "short": "Купуй кнопки-фігури, став їх на летюче поле й клікай заради грошей. Що складніша фігура, то більший множник. Покривай їх 40 матеріалами, нехай кролики, дрони й робот-ремонтник працюють на тебе, перечікуй грози й метеоритні дощі та розширюй поле, доки на ньому не вміститься Остання кнопка.",
+   "features": [
+    {
+     "lead": "Понад 40 форм кнопок",
+     "text": "зі зростаючими множниками. Щільне пакування — половина гри."
+    },
+    {
+     "title": "7 островів",
+     "text": "Головне поле, острови енергії та батарей і чотири острови з особливими властивостями й власними правилами."
+    },
+    {
+     "title": "Особливі кнопки",
+     "text": "Бомби, дзеркала, скарбнички, тотеми, метрономи, запобіжники, сонячні панелі й лічильники."
+    },
+    {
+     "lead": "Бонусні клітинки, лінії, мозаїки й візерунки",
+     "text": "винагороджують продуманий розклад."
+    },
+    {
+     "lead": "122 покращень, 66 перків і 6 активних навичок",
+     "text": ", а ще Майстерня для налаштування білда."
+    },
+    {
+     "title": "Перебудуй і піднесись",
+     "text": "Почни заново з постійними бонусами з дерева навичок і піднімися ще вище."
+    },
+    {
+     "lead": "Блискучі кнопки, повітряні кульки, контракти, мутатори й реліквії",
+     "text": "не дадуть занудьгувати."
+    },
+    {
+     "text": "Офлайн-дохід, щоденні нагороди, таблиці лідерів і 77 досягнень."
+    }
+   ]
+  },
+  "zh_hans": {
+   "short": "购买方块形状的按钮，把它们拼进漂浮的面板，点击就能赚钱。形状越难拼，倍率越高！用40种材质为按钮镀层，让兔子、无人机和维修机器人替你打工，挺过风暴和流星雨，不断扩建面板，直到能放下“最终按钮”。",
+   "features": [
+    {
+     "lead": "40多种按钮形状",
+     "text": "，倍率节节攀升。拼得好，就赢了一半。"
+    },
+    {
+     "title": "7座岛屿",
+     "text": "主面板、能量岛和电池岛，以及四座规则各异的特性岛。"
+    },
+    {
+     "title": "特殊按钮",
+     "text": "炸弹、镜子、存钱罐、图腾、节拍器、保险丝、太阳能板和计数器。"
+    },
+    {
+     "lead": "奖励格、连线、马赛克和图案",
+     "text": "会奖励精心规划的布局。"
+    },
+    {
+     "lead": "122项升级、66种天赋和6个主动技能",
+     "text": "，还有工坊供你打造专属构筑。"
+    },
+    {
+     "title": "重建与飞升",
+     "text": "带着技能树的永久加成重新开始，攀登更高峰。"
+    },
+    {
+     "lead": "闪光按钮、气球、合约、变异器和遗物",
+     "text": "一路上惊喜不断。"
+    },
+    {
+     "text": "离线收益、每日奖励、排行榜和77项成就。"
+    }
+   ]
+  },
+  "zh_hant": {
+   "short": "購買方塊形狀的按鈕，把它們拼進漂浮的盤面，點擊就能賺錢。形狀越難拼，倍率越高！用40種材質為按鈕鍍層，讓兔子、無人機和維修機器人替你打工，撐過風暴與流星雨，不斷擴建盤面，直到放得下「最終按鈕」。",
+   "features": [
+    {
+     "lead": "超過40種按鈕形狀",
+     "text": "，倍率節節攀升。拼得好，就贏了一半。"
+    },
+    {
+     "title": "7座島嶼",
+     "text": "主盤面、能量島和電池島，以及四座規則各異的特性島。"
+    },
+    {
+     "title": "特殊按鈕",
+     "text": "炸彈、鏡子、小豬撲滿、圖騰、節拍器、保險絲、太陽能板和計數器。"
+    },
+    {
+     "lead": "獎勵格、連線、馬賽克和圖案",
+     "text": "會獎勵精心規劃的佈局。"
+    },
+    {
+     "lead": "122項升級、66種天賦和6個主動技能",
+     "text": "，還有工坊讓你打造專屬配置。"
+    },
+    {
+     "title": "重建與飛升",
+     "text": "帶著技能樹的永久加成重新開始，攀上更高峰。"
+    },
+    {
+     "lead": "閃亮按鈕、氣球、合約、變異器和遺物",
+     "text": "一路上驚喜不斷。"
+    },
+    {
+     "text": "離線收益、每日獎勵、排行榜和77項成就。"
+    }
+   ]
+  },
+  "ja": {
+   "short": "ブロック型のボタンを買って、空に浮かぶボードにぴったり並べ、クリックでお金を稼ごう。はめにくい形ほど倍率アップ！40種類の素材でボタンをコーティングし、ウサギやドローン、修理ロボットに働いてもらい、嵐や流星群を乗り越えて、「最後のボタン」が置けるまでボードを広げよう。",
+   "features": [
+    {
+     "lead": "40種類以上のボタンの形",
+     "text": "、倍率はどんどん上昇。上手に詰め込むことがゲームの半分です。"
+    },
+    {
+     "title": "7つの島",
+     "text": "メインボード、エネルギー島とバッテリー島、そして独自のルールを持つ4つの特性島。"
+    },
+    {
+     "title": "特殊ボタン",
+     "text": "爆弾、ミラー、ブタの貯金箱、トーテム、メトロノーム、ヒューズ、ソーラーパネル、カウンター。"
+    },
+    {
+     "lead": "ボーナスマス、ライン、モザイク、パターン",
+     "text": "が、よく練られた配置に報酬をもたらします。"
+    },
+    {
+     "lead": "122のアップグレード、66のパーク、6つのアクティブスキル",
+     "text": "に加え、ビルドを形づくるワークショップも。"
+    },
+    {
+     "title": "再建と昇華",
+     "text": "スキルツリーの永続ボーナスを手にリスタートし、さらなる高みへ。"
+    },
+    {
+     "lead": "輝くボタン、風船、契約、ミューテーター、レリック",
+     "text": "が、道中ずっと驚きを届けてくれます。"
+    },
+    {
+     "text": "オフライン収益、デイリー報酬、リーダーボード、77個の実績。"
+    }
+   ]
+  },
+  "ko": {
+   "short": "블록 모양 버튼을 사서 하늘에 뜬 보드에 쏙쏙 맞춰 넣고, 클릭해서 돈을 벌어 보세요. 맞추기 어려운 모양일수록 배율이 커져요! 40가지 소재로 버튼을 코팅하고, 토끼와 드론, 수리 로봇에게 일을 맡기고, 폭풍과 유성우를 견디며, 마지막 버튼이 들어갈 때까지 보드를 넓혀 보세요.",
+   "features": [
+    {
+     "lead": "40가지가 넘는 버튼 모양",
+     "text": "과 점점 높아지는 배율. 잘 채워 넣는 것이 게임의 절반입니다."
+    },
+    {
+     "title": "7개의 섬",
+     "text": "메인 보드, 에너지 섬과 배터리 섬, 그리고 저마다의 규칙을 가진 특성 섬 4개."
+    },
+    {
+     "title": "특수 버튼",
+     "text": "폭탄, 거울, 돼지 저금통, 토템, 메트로놈, 퓨즈, 태양광 패널, 카운터."
+    },
+    {
+     "lead": "보너스 타일, 라인, 모자이크, 패턴",
+     "text": "이 잘 계획된 배치에 보상을 줍니다."
+    },
+    {
+     "lead": "업그레이드 122개, 특전 66개, 액티브 스킬 6개",
+     "text": ", 그리고 나만의 빌드를 만드는 작업장까지."
+    },
+    {
+     "title": "재건과 승천",
+     "text": "스킬 트리의 영구 보너스를 안고 새로 시작해 더 높이 올라가세요."
+    },
+    {
+     "lead": "반짝이는 버튼, 풍선, 계약, 변이 요소, 유물",
+     "text": "이 여정 내내 놀라움을 선사합니다."
+    },
+    {
+     "text": "오프라인 수익, 일일 보상, 리더보드, 업적 77개."
+    }
+   ]
+  },
+  "th": {
+   "short": "ซื้อปุ่มรูปทรงบล็อก วางให้พอดีบนกระดานลอยฟ้า แล้วคลิกเพื่อรับเงิน รูปทรงยิ่งยากยิ่งได้ตัวคูณสูง เคลือบปุ่มด้วยวัสดุ 40 แบบ ให้กระต่าย โดรน และหุ่นยนต์ซ่อมช่วยทำงานแทน ฝ่าพายุและฝนดาวตก แล้วขยายกระดานจนกว่าปุ่มสุดท้ายจะวางลงได้",
+   "features": [
+    {
+     "lead": "รูปทรงปุ่มมากกว่า 40 แบบ",
+     "text": "พร้อมตัวคูณที่สูงขึ้นเรื่อย ๆ การจัดวางให้ลงตัวคือครึ่งหนึ่งของเกม"
+    },
+    {
+     "title": "7 เกาะ",
+     "text": "กระดานหลัก เกาะพลังงานและเกาะแบตเตอรี่ และเกาะคุณลักษณะอีกสี่เกาะที่มีกฎเฉพาะตัว"
+    },
+    {
+     "title": "ปุ่มพิเศษ",
+     "text": "ระเบิด กระจก กระปุกออมสิน โทเท็ม เมโทรนอม ฟิวส์ แผงโซลาร์ และตัวนับ"
+    },
+    {
+     "lead": "ช่องโบนัส แถว โมเสก และลวดลาย",
+     "text": "มอบรางวัลให้การจัดวางที่วางแผนมาอย่างดี"
+    },
+    {
+     "lead": "อัปเกรด 122 รายการ เพิร์ก 66 แบบ และสกิลแอคทีฟ 6 แบบ",
+     "text": "พร้อมเวิร์กช็อปให้คุณปรับแต่งบิลด์"
+    },
+    {
+     "title": "สร้างใหม่และก้าวข้ามขีดจำกัด",
+     "text": "เริ่มต้นใหม่พร้อมโบนัสถาวรจากต้นไม้ทักษะ แล้วไต่ขึ้นไปให้สูงกว่าเดิม"
+    },
+    {
+     "lead": "ปุ่มแวววาว ลูกโป่ง สัญญา มิวเทเตอร์ และวัตถุโบราณ",
+     "text": "คอยสร้างความประหลาดใจตลอดทาง"
+    },
+    {
+     "text": "รายได้ออฟไลน์ รางวัลรายวัน ลีดเดอร์บอร์ด และ 77 ความสำเร็จ"
+    }
+   ]
+  },
+  "vi": {
+   "short": "Mua những nút bấm hình khối, xếp chúng lên bàn chơi lơ lửng giữa trời và nhấp để kiếm tiền. Hình càng khó, hệ số càng cao. Phủ nút bằng 40 chất liệu, để thỏ, drone và robot sửa chữa làm việc giúp bạn, vượt qua bão tố và mưa sao băng, rồi mở rộng bàn chơi cho đến khi Nút Cuối Cùng vừa khít.",
+   "features": [
+    {
+     "lead": "Hơn 40 hình dạng nút",
+     "text": "với hệ số nhân ngày càng cao. Xếp chúng thật khéo đã là một nửa cuộc chơi."
+    },
+    {
+     "title": "7 hòn đảo",
+     "text": "Bàn chơi chính, đảo năng lượng và đảo pin, cùng bốn đảo đặc tính với luật chơi riêng."
+    },
+    {
+     "title": "Nút đặc biệt",
+     "text": "Bom, gương, heo đất, vật tổ, máy đếm nhịp, cầu chì, tấm pin mặt trời và bộ đếm."
+    },
+    {
+     "lead": "Ô thưởng, hàng, khảm và họa tiết",
+     "text": "tưởng thưởng cho một bố cục được tính toán kỹ."
+    },
+    {
+     "lead": "122 nâng cấp, 66 đặc quyền và 6 kỹ năng chủ động",
+     "text": ", cùng một Xưởng để định hình lối chơi của bạn."
+    },
+    {
+     "title": "Xây lại và thăng hoa",
+     "text": "Khởi đầu mới với phần thưởng vĩnh viễn từ cây kỹ năng và leo cao hơn nữa."
+    },
+    {
+     "lead": "Nút lấp lánh, bóng bay, hợp đồng, biến thể và cổ vật",
+     "text": "luôn mang đến bất ngờ trên suốt hành trình."
+    },
+    {
+     "text": "Thu nhập ngoại tuyến, phần thưởng hằng ngày, bảng xếp hạng và 77 thành tựu."
+    }
+   ]
+  },
+  "id": {
+   "short": "Beli tombol berbentuk balok, susun pas di papan melayang, lalu klik untuk cuan. Makin sulit bentuknya, makin besar pengalinya. Lapisi dengan 40 material, biarkan kelinci, drone, dan robot perbaikan bekerja untukmu, hadapi badai dan hujan meteor, lalu perluas papanmu sampai Tombol Terakhir muat.",
+   "features": [
+    {
+     "lead": "Lebih dari 40 bentuk tombol",
+     "text": "dengan pengali yang terus naik. Menyusunnya dengan rapi adalah separuh permainan."
+    },
+    {
+     "title": "7 pulau",
+     "text": "Papan utama, pulau energi dan pulau baterai, serta empat pulau sifat dengan aturannya sendiri."
+    },
+    {
+     "title": "Tombol spesial",
+     "text": "Bom, cermin, celengan, totem, metronom, sekring, panel surya, dan penghitung."
+    },
+    {
+     "lead": "Petak bonus, garis, mozaik, dan pola",
+     "text": "menghadiahi susunan yang direncanakan dengan matang."
+    },
+    {
+     "lead": "122 upgrade, 66 perk, dan 6 skill aktif",
+     "text": ", plus Bengkel untuk membentuk build-mu."
+    },
+    {
+     "title": "Bangun ulang dan naik tingkat",
+     "text": "Mulai dari awal dengan bonus permanen dari pohon keahlian dan melesat lebih tinggi lagi."
+    },
+    {
+     "lead": "Tombol berkilau, balon, kontrak, mutator, dan relik",
+     "text": "terus memberi kejutan di sepanjang jalan."
+    },
+    {
+     "text": "Pendapatan offline, hadiah harian, papan peringkat, dan 77 pencapaian."
+    }
+   ]
+  },
+  "ms": {
+   "short": "Beli butang berbentuk blok, susun di atas papan terapung dan klik untuk raih wang. Lebih sukar bentuknya, lebih besar pengganda. Salut butang dengan 40 bahan, biar arnab, dron dan robot pembaiki bekerja untuk anda, harungi ribut dan hujan meteor, dan besarkan papan sehingga Butang Terakhir muat.",
+   "features": [
+    {
+     "lead": "Lebih 40 bentuk butang",
+     "text": "dengan pengganda yang semakin tinggi. Menyusunnya dengan bijak ialah separuh daripada permainan."
+    },
+    {
+     "title": "7 pulau",
+     "text": "Papan utama, pulau tenaga dan pulau bateri, serta empat pulau sifat dengan peraturan tersendiri."
+    },
+    {
+     "title": "Butang istimewa",
+     "text": "Bom, cermin, tabung babi, totem, metronom, fius, panel solar dan pembilang."
+    },
+    {
+     "lead": "Petak bonus, barisan, mozek dan corak",
+     "text": "memberi ganjaran kepada susun atur yang dirancang rapi."
+    },
+    {
+     "lead": "122 naik taraf, 66 kelebihan dan 6 kemahiran aktif",
+     "text": ", serta sebuah Bengkel untuk membentuk binaan anda."
+    },
+    {
+     "title": "Bina semula dan naik martabat",
+     "text": "Mula semula dengan bonus kekal daripada pokok kemahiran dan daki lebih tinggi lagi."
+    },
+    {
+     "lead": "Butang berkilau, belon, kontrak, mutator dan relik",
+     "text": "sentiasa memberi kejutan sepanjang perjalanan."
+    },
+    {
+     "text": "Pendapatan luar talian, ganjaran harian, papan pendahulu dan 77 pencapaian."
+    }
+   ]
+  },
+  "ar": {
+   "short": "اشترِ أزرارًا على شكل قطع، ورتّبها على لوحة عائمة، وانقر عليها لتجني المال. كلما صعب الشكل، كبر المضاعف. اطلِ الأزرار بـ40 مادة، ودع الأرانب والطائرات المسيّرة وروبوت الإصلاح يعملون لأجلك، واصمد أمام العواصف ووابل النيازك، ووسّع لوحتك حتى تتّسع لـ«الزر الأخير».",
+   "features": [
+    {
+     "lead": "أكثر من 40 شكلًا للأزرار",
+     "text": "بمضاعفات متصاعدة. إتقان ترتيبها نصف اللعبة."
+    },
+    {
+     "title": "7 جزر",
+     "text": "اللوحة الرئيسية، وجزيرتا الطاقة والبطاريات، وأربع جزر خصائص لكلٍّ منها قواعدها الخاصة."
+    },
+    {
+     "title": "أزرار خاصة",
+     "text": "قنابل، ومرايا، وحصّالات، وطواطم، وميترونومات، وصمامات، وألواح شمسية، وعدّادات."
+    },
+    {
+     "lead": "مربعات المكافآت والخطوط والفسيفساء والأنماط",
+     "text": "تكافئ التخطيط المدروس."
+    },
+    {
+     "lead": "122 ترقية و66 ميزة و6 مهارات نشطة",
+     "text": "، إلى جانب ورشة لتشكيل بنائك."
+    },
+    {
+     "title": "أعِد البناء وارتقِ",
+     "text": "ابدأ من جديد بمكافآت دائمة من شجرة المهارات وتسلّق إلى قمم أعلى."
+    },
+    {
+     "lead": "الأزرار اللامعة والبالونات والعقود والمحوّرات والآثار",
+     "text": "تفاجئك باستمرار على طول الطريق."
+    },
+    {
+     "text": "أرباح دون اتصال، ومكافآت يومية، ولوحات صدارة، و77 إنجازًا."
+    }
+   ]
+  }
+ }
+}

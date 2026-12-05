@@ -2,513 +2,195 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://shared.akamai.steamstatic.com https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com https://shared.cloudflare.steamstatic.com; style-src 'sha256-4lxsEjXFSh0lfWyPrkVoboSFhNtdA7pw+VKyZan2sAI='; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://shared.akamai.steamstatic.com https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com https://shared.cloudflare.steamstatic.com; style-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Button Islands - Shape-fitting 3D clicker game</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button Islands - Shape-fitting 3D clicker game</title>
 <meta name="description" content="Buy block-shaped buttons, fit them onto a floating board and click them for cash. Harder shapes pay bigger multipliers. Coat buttons in 40 materials, let rabbits, drones and a repair robot work for you, ride out storms and meteor showers, and grow your board until the Last Button fits.">
-<meta property="og:title" content="Button Islands">
+<meta property="og:title" content="Button Islands - Shape-fitting 3D clicker game">
 <meta property="og:description" content="Buy block-shaped buttons, fit them onto a floating board and click them for cash. Harder shapes pay bigger multipliers. Coat buttons in 40 materials, let rabbits, drones and a repair robot work for you, ride out storms and meteor showers, and grow your board until the Last Button fits.">
 <meta property="og:image" content="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/aa92877101864354b76bc7373fe64e4064bd416f/header.jpg">
 <meta property="og:type" content="website">
-<style>
-  :root {
-    --font: "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, -apple-system, Inter, Roboto,
-            "Helvetica Neue", Arial, sans-serif;
-    --font-display: "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, system-ui, -apple-system, Inter, Roboto,
-                    "Helvetica Neue", Arial, sans-serif;
-    --font-mono: "Cascadia Mono", "SF Mono", "JetBrains Mono", Menlo, Consolas, ui-monospace, monospace;
-    --radius: 14px;
-    --radius-sm: 12px;
-    --radius-btn: 10px;
-    --radius-chip: 999px;
-    --wrap: 1120px;
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: 17px;
-    line-height: 1.6;
-    text-align: center;
-    -webkit-font-smoothing: antialiased;
-  }
-  img { max-width: 100%; height: auto; display: block; }
-  a { color: var(--link, var(--accent-strong)); text-decoration: none; }
-  a:hover { color: var(--link-hover, var(--accent)); }
-  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  h1, h2, h3 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-
-  .wrap {
-    width: min(var(--wrap), 100%);
-    margin: 0 auto;
-    padding: 0 clamp(1.1rem, 5vw, 2.6rem);
-  }
-  .narrow { --wrap: 820px; }
-
-  /* ---------- top bar ---------- */
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(14px) saturate(140%);
-  }
-  .topbar-inner {
-    width: min(var(--wrap), 100%);
-    min-height: 3.6rem;
-    margin: 0 auto;
-    padding: 0.6rem clamp(1.1rem, 5vw, 2.6rem);
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 1rem;
-  }
-  .topbar-brand {
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.98rem;
-    color: var(--text);
-  }
-  .topbar-brand:hover { color: var(--text); }
-  .topbar-brand img { width: 28px; height: 28px; margin-inline-end: 0.55rem; }
-  .topbar-nav { display: flex; gap: 1.4rem; font-size: 0.9rem; font-weight: 500; }
-  .topbar-nav a { color: var(--text-dim); }
-  .topbar-nav a:hover { color: var(--text); }
-  .topbar-cta { justify-self: end; }
-
-  /* ---------- buttons ---------- */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 600;
-    line-height: 1.3;
-    padding: 0.7rem 1.4rem;
-    border-radius: var(--radius-btn);
-    border: 1px solid transparent;
-    background: var(--accent);
-    color: var(--on-accent);
-    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-  }
-  .btn:hover { color: var(--on-accent); transform: translateY(-1px); }
-  .btn.sm { padding: 0.45rem 1rem; font-size: 0.86rem; }
-  .btn.ghost { background: var(--card); color: var(--text); border-color: var(--line-strong); box-shadow: none; }
-  .btn.ghost:hover { background: var(--card-hover); color: var(--text); }
-  .btn.soon, .btn.soon:hover {
-    cursor: default;
-    transform: none;
-    background: var(--card);
-    color: var(--text-dim);
-    border: 1px dashed var(--line-strong);
-    box-shadow: none;
-  }
-
-  /* ---------- hero ---------- */
-  .hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: clamp(4rem, 11vw, 7rem) 0 clamp(3rem, 8vw, 5rem);
-  }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background-size: cover;
-    background-position: center;
-  }
-  .kicker {
-    display: inline-block;
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1rem;
-  }
-  .hero h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: 1.04; margin-bottom: 1rem; }
-  .lede {
-    color: var(--text-dim);
-    font-size: clamp(1.02rem, 2.3vw, 1.2rem);
-    max-width: 58ch;
-    margin: 0 auto 1.8rem;
-  }
-  .hero-actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 1.7rem;
-  }
-  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem; }
-  .chip {
-    font-size: 0.77rem;
-    font-weight: 500;
-    padding: 0.27rem 0.72rem;
-    border-radius: var(--radius-chip);
-    border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--text-dim);
-  }
-  .chip.hot { color: var(--accent-strong); border-color: var(--line-strong); }
-  .hero-art {
-    display: block;
-    width: min(760px, 100%);
-    margin: clamp(2.2rem, 6vw, 3.4rem) auto 0;
-    border-radius: var(--radius);
-    overflow: hidden;
-    border: 1px solid var(--line-strong);
-  }
-
-  /* ---------- sections ---------- */
-  section.block { padding: clamp(3rem, 8vw, 5rem) 0; }
-  section.block + section.block { border-top: 1px solid var(--line); }
-  .block-head { margin-bottom: clamp(1.6rem, 4vw, 2.4rem); }
-  .block-head .kicker { margin-bottom: 0.6rem; }
-  .block-head h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
-  .block-dek { color: var(--text-dim); font-size: 1rem; max-width: 58ch; margin: 0.7rem auto 0; }
-  .block-more { margin-top: clamp(1.6rem, 4vw, 2.2rem); }
-
-  /* ---------- cards ---------- */
-  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1rem; }
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    text-align: left;
-    padding: 1.4rem 1.5rem;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: var(--card);
-    color: inherit;
-    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-  }
-  a.card:hover, .card.lift:hover {
-    color: inherit;
-    transform: translateY(-3px);
-    background: var(--card-hover);
-    border-color: var(--line-strong);
-  }
-  .card h3 { font-size: 1.06rem; line-height: 1.32; }
-  .card p { margin: 0; font-size: 0.93rem; color: var(--text-dim); }
-  .card-meta { display: flex; gap: 0.55rem; flex-wrap: wrap; font-size: 0.75rem; color: var(--text-faint); }
-  .card .more { margin-top: auto; font-size: 0.86rem; font-weight: 600; color: var(--link, var(--accent-strong)); }
-
-  /* ---------- media ---------- */
-  .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(248px, 100%), 1fr)); gap: 0.85rem; }
-  .shot {
-    position: relative;
-    display: block;
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: var(--bg-soft);
-    transition: transform 0.18s ease, border-color 0.18s ease;
-  }
-  .shot:hover { transform: translateY(-3px); border-color: var(--line-strong); }
-  .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.35s ease; }
-  .shot:hover img { transform: scale(1.04); }
-  .shot.trailer { grid-column: span 2; }
-  .shot.trailer::after {
-    content: "\25B6";
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font-size: 2.2rem;
-    color: #ffffff;
-    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.4));
-  }
-
-  /* ---------- languages ---------- */
-  .lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 0.7rem; }
-  .lang-card {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    text-align: left;
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--text);
-    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
-  }
-  .lang-card:hover { color: var(--text); transform: translateY(-2px); background: var(--card-hover); border-color: var(--line-strong); }
-
-  /* ---------- legal row + footer ---------- */
-  .legal-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.7rem; }
-  footer.site {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 2.4rem 0 3.4rem;
-    border-top: 1px solid var(--line);
-    color: var(--text-faint);
-    font-size: 0.86rem;
-  }
-  footer.site a { color: var(--text-dim); }
-  footer.site a:hover { color: var(--text); }
-
-  /* ---------- long text pages ---------- */
-  .doc { text-align: start; padding: clamp(2rem, 5vw, 3.5rem) 0 2rem; }
-
-  @media (max-width: 860px) {
-    .topbar-inner { grid-template-columns: 1fr auto; }
-    .topbar-nav { display: none; }
-    .shot.trailer { grid-column: span 1; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .btn, .card, .shot, .shot img, .lang-card { transition: none; }
-  }
-
-  :root {
-    --bg: #f6f9fd;
-    --bg-soft: #eef5fc;
-    --surface: #ffffff;
-    --card: #eef5fc;
-    --card-hover: #e5eff9;
-    --sky-top: #3fb4ff;
-    --sky-mid: #8fd6ff;
-    --sky-low: #d9f3ff;
-    --sky-strong: #9fd3ff;
-    --on-sky: #1a2a4a;
-    --text: #142038;
-    --text-dim: #4a5874;
-    --text-faint: #7a879f;
-    --accent: #1f6fd6;
-    --accent-strong: #1858ad;
-    --on-accent: #ffffff;
-    --link: #1f6fd6;
-    --link-hover: #1858ad;
-    --gold: #f2b324;
-    --line: #dde6f1;
-    --line-strong: #c6d3e4;
-    --shadow: 0 1px 2px rgba(20, 32, 56, 0.06), 0 12px 32px -18px rgba(20, 32, 56, 0.28);
-    color-scheme: light;
-  }
-
-  body {
-    min-height: 100vh;
-    background:
-      radial-gradient(38% 14% at 14% 22%, rgba(255, 255, 255, 0.85), transparent 70%),
-      radial-gradient(30% 11% at 22% 26%, rgba(255, 255, 255, 0.7), transparent 70%),
-      radial-gradient(34% 12% at 84% 14%, rgba(255, 255, 255, 0.8), transparent 70%),
-      radial-gradient(26% 10% at 76% 19%, rgba(255, 255, 255, 0.65), transparent 70%),
-      radial-gradient(40% 12% at 60% 62%, rgba(255, 255, 255, 0.55), transparent 70%),
-      linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--sky-low) 100%);
-    background-attachment: fixed;
-  }
-  ::selection { background: var(--sky-strong); color: var(--text); }
-
-  .topbar { background: rgba(255, 255, 255, 0.9); }
-  .topbar::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 3px;
-    background: linear-gradient(90deg,
-      #3b86f0 0 16.6%, #1fb3a6 16.6% 33.3%, #3fbf63 33.3% 50%,
-      #f2b324 50% 66.6%, #e8384f 66.6% 83.3%, #8b4fd8 83.3% 100%);
-  }
-
-  .btn { box-shadow: 0 1px 2px rgba(20, 32, 56, 0.12), 0 8px 20px -12px rgba(31, 111, 214, 0.7); }
-  .btn:hover { background: var(--accent-strong); }
-  .btn.ghost { background: var(--surface); box-shadow: 0 1px 2px rgba(20, 32, 56, 0.06); }
-  .btn.ghost:hover { background: var(--bg-soft); border-color: var(--text-faint); }
-  .btn.soon, .btn.soon:hover {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--gold);
-    box-shadow: inset 0 0 0 1px var(--gold);
-  }
-
-  .hero .kicker, .hero .lede { color: var(--on-sky); }
-  a.studio-link:hover { color: #ffffff; }
-  .chip { font-weight: 600; border-color: var(--line-strong); background: rgba(255, 255, 255, 0.75); }
-  .chip.hot { color: var(--accent); border-color: var(--sky-strong); }
-  .hero-art { border-color: var(--line); box-shadow: var(--shadow); }
-
-  section.block { padding: clamp(2.4rem, 7vw, 4rem) 0; }
-  section.block + section.block { border-top: none; }
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: clamp(1.8rem, 5vw, 2.8rem) clamp(1.2rem, 4vw, 2.6rem);
-    box-shadow: var(--shadow);
-  }
-  a.card:hover, .shot:hover { border-color: var(--sky-strong); background: var(--card); }
-  .shot { background: var(--bg-soft); }
-
-  footer.site { border-top: none; color: var(--text-dim); }
-</style>
+<link rel="canonical" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/">
+<link rel="alternate" hreflang="en" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/">
+<link rel="alternate" hreflang="tr" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/tr/">
+<link rel="alternate" hreflang="fr" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/fr/">
+<link rel="alternate" hreflang="it" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/it/">
+<link rel="alternate" hreflang="de" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/de/">
+<link rel="alternate" hreflang="es" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/es/">
+<link rel="alternate" hreflang="es-419" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/es_la/">
+<link rel="alternate" hreflang="pt-PT" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/pt/">
+<link rel="alternate" hreflang="pt-BR" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/pt_br/">
+<link rel="alternate" hreflang="nl" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/nl/">
+<link rel="alternate" hreflang="da" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/da/">
+<link rel="alternate" hreflang="nb" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/no/">
+<link rel="alternate" hreflang="sv" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/sv/">
+<link rel="alternate" hreflang="fi" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/fi/">
+<link rel="alternate" hreflang="pl" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/pl/">
+<link rel="alternate" hreflang="cs" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/cs/">
+<link rel="alternate" hreflang="hu" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/hu/">
+<link rel="alternate" hreflang="ro" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/ro/">
+<link rel="alternate" hreflang="bg" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/bg/">
+<link rel="alternate" hreflang="el" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/el/">
+<link rel="alternate" hreflang="ru" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/ru/">
+<link rel="alternate" hreflang="uk" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/uk/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/zh_hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/zh_hant/">
+<link rel="alternate" hreflang="ja" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/ja/">
+<link rel="alternate" hreflang="ko" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/ko/">
+<link rel="alternate" hreflang="th" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/th/">
+<link rel="alternate" hreflang="vi" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/vi/">
+<link rel="alternate" hreflang="id" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/id/">
+<link rel="alternate" hreflang="ms" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/ms/">
+<link rel="alternate" hreflang="ar" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/ar/">
+<link rel="alternate" hreflang="x-default" href="https://tiny-depth-studio.github.io/Button-Islands-Legal/">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
 <div class="topbar">
   <div class="topbar-inner">
-    <a class="topbar-brand" href="#top">Button Islands</a>
-    <nav class="topbar-nav" aria-label="Sections">
-      <a href="#news">Updates</a>
-      <a href="#media">Screenshots</a>
-      <a href="#guide">Guide</a>
-      <a href="#legal">Legal</a>
-    </nav>
-    <a class="btn sm topbar-cta" href="https://store.steampowered.com/app/5526030/">Steam</a>
+    <a class="topbar-brand" href="#top"><span lang="en" translate="no">Button Islands</span></a>
+    <nav class="topbar-nav" aria-label="Button Islands"><a href="#features">Features</a><a href="#news">Updates</a><a href="#media">Screenshots</a><a href="#guide">Guide</a><a href="#legal">Legal</a></nav>
+    <div class="topbar-end"><a class="btn sm topbar-cta" href="https://store.steampowered.com/app/5526030/">Steam</a><details class="lang-menu"><summary aria-label="Language: English"><img src="/assets/flags/en.svg" alt="" width="24" height="16"><span>EN</span></summary><ul class="lang-list"><li><a href="./" hreflang="en" lang="en" aria-current="page"><img src="/assets/flags/en.svg" alt="" width="24" height="16" loading="lazy"><span>English</span></a></li><li><a href="tr/" hreflang="tr" lang="tr"><img src="/assets/flags/tr.svg" alt="" width="24" height="16" loading="lazy"><span>Türkçe</span></a></li><li><a href="fr/" hreflang="fr" lang="fr"><img src="/assets/flags/fr.svg" alt="" width="24" height="16" loading="lazy"><span>Français</span></a></li><li><a href="it/" hreflang="it" lang="it"><img src="/assets/flags/it.svg" alt="" width="24" height="16" loading="lazy"><span>Italiano</span></a></li><li><a href="de/" hreflang="de" lang="de"><img src="/assets/flags/de.svg" alt="" width="24" height="16" loading="lazy"><span>Deutsch</span></a></li><li><a href="es/" hreflang="es" lang="es"><img src="/assets/flags/es.svg" alt="" width="24" height="16" loading="lazy"><span>Español (España)</span></a></li><li><a href="es_la/" hreflang="es-419" lang="es-419"><img src="/assets/flags/es_la.svg" alt="" width="24" height="16" loading="lazy"><span>Español (Latinoamérica)</span></a></li><li><a href="pt/" hreflang="pt-PT" lang="pt-PT"><img src="/assets/flags/pt.svg" alt="" width="24" height="16" loading="lazy"><span>Português (Portugal)</span></a></li><li><a href="pt_br/" hreflang="pt-BR" lang="pt-BR"><img src="/assets/flags/pt_br.svg" alt="" width="24" height="16" loading="lazy"><span>Português (Brasil)</span></a></li><li><a href="nl/" hreflang="nl" lang="nl"><img src="/assets/flags/nl.svg" alt="" width="24" height="16" loading="lazy"><span>Nederlands</span></a></li><li><a href="da/" hreflang="da" lang="da"><img src="/assets/flags/da.svg" alt="" width="24" height="16" loading="lazy"><span>Dansk</span></a></li><li><a href="no/" hreflang="nb" lang="nb"><img src="/assets/flags/no.svg" alt="" width="24" height="16" loading="lazy"><span>Norsk</span></a></li><li><a href="sv/" hreflang="sv" lang="sv"><img src="/assets/flags/sv.svg" alt="" width="24" height="16" loading="lazy"><span>Svenska</span></a></li><li><a href="fi/" hreflang="fi" lang="fi"><img src="/assets/flags/fi.svg" alt="" width="24" height="16" loading="lazy"><span>Suomi</span></a></li><li><a href="pl/" hreflang="pl" lang="pl"><img src="/assets/flags/pl.svg" alt="" width="24" height="16" loading="lazy"><span>Polski</span></a></li><li><a href="cs/" hreflang="cs" lang="cs"><img src="/assets/flags/cs.svg" alt="" width="24" height="16" loading="lazy"><span>Čeština</span></a></li><li><a href="hu/" hreflang="hu" lang="hu"><img src="/assets/flags/hu.svg" alt="" width="24" height="16" loading="lazy"><span>Magyar</span></a></li><li><a href="ro/" hreflang="ro" lang="ro"><img src="/assets/flags/ro.svg" alt="" width="24" height="16" loading="lazy"><span>Română</span></a></li><li><a href="bg/" hreflang="bg" lang="bg"><img src="/assets/flags/bg.svg" alt="" width="24" height="16" loading="lazy"><span>Български</span></a></li><li><a href="el/" hreflang="el" lang="el"><img src="/assets/flags/el.svg" alt="" width="24" height="16" loading="lazy"><span>Ελληνικά</span></a></li><li><a href="ru/" hreflang="ru" lang="ru"><img src="/assets/flags/ru.svg" alt="" width="24" height="16" loading="lazy"><span>Русский</span></a></li><li><a href="uk/" hreflang="uk" lang="uk"><img src="/assets/flags/uk.svg" alt="" width="24" height="16" loading="lazy"><span>Українська</span></a></li><li><a href="zh_hans/" hreflang="zh-Hans" lang="zh-Hans"><img src="/assets/flags/zh_hans.svg" alt="" width="24" height="16" loading="lazy"><span>简体中文</span></a></li><li><a href="zh_hant/" hreflang="zh-Hant" lang="zh-Hant"><img src="/assets/flags/zh_hant.svg" alt="" width="24" height="16" loading="lazy"><span>繁體中文</span></a></li><li><a href="ja/" hreflang="ja" lang="ja"><img src="/assets/flags/ja.svg" alt="" width="24" height="16" loading="lazy"><span>日本語</span></a></li><li><a href="ko/" hreflang="ko" lang="ko"><img src="/assets/flags/ko.svg" alt="" width="24" height="16" loading="lazy"><span>한국어</span></a></li><li><a href="th/" hreflang="th" lang="th"><img src="/assets/flags/th.svg" alt="" width="24" height="16" loading="lazy"><span>ไทย</span></a></li><li><a href="vi/" hreflang="vi" lang="vi"><img src="/assets/flags/vi.svg" alt="" width="24" height="16" loading="lazy"><span>Tiếng Việt</span></a></li><li><a href="id/" hreflang="id" lang="id"><img src="/assets/flags/id.svg" alt="" width="24" height="16" loading="lazy"><span>Bahasa Indonesia</span></a></li><li><a href="ms/" hreflang="ms" lang="ms"><img src="/assets/flags/ms.svg" alt="" width="24" height="16" loading="lazy"><span>Bahasa Melayu</span></a></li><li><a href="ar/" hreflang="ar" lang="ar" dir="rtl"><img src="/assets/flags/ar.svg" alt="" width="24" height="16" loading="lazy"><span>العربية</span></a></li></ul></details></div>
   </div>
 </div>
-
 <header class="hero" id="top">
+  <img class="hero-bg" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/aa92877101864354b76bc7373fe64e4064bd416f/header.jpg" alt="" width="1920" height="620">
   <div class="wrap">
-    <a class="kicker studio-link" href="https://tiny-depth-studio.github.io/">Tiny Depth Studio</a>
-    <h1>Button Islands</h1>
+    <a class="kicker studio-link" href="https://tiny-depth-studio.github.io/" lang="en" translate="no">Tiny Depth Studio</a>
+    <h1 lang="en" translate="no">Button Islands</h1>
     <p class="lede">Buy block-shaped buttons, fit them onto a floating board and click them for cash. Harder shapes pay bigger multipliers. Coat buttons in 40 materials, let rabbits, drones and a repair robot work for you, ride out storms and meteor showers, and grow your board until the Last Button fits.</p>
     <div class="hero-actions">
-      <a class="btn" href="https://store.steampowered.com/app/5526030/">Get it on Steam</a>
-      <a class="btn ghost" href="#media">See screenshots</a>
+      <a class="btn" href="https://store.steampowered.com/app/5526030/">Wishlist on Steam</a>
+      <a class="btn ghost" href="#guide">Read the player guide</a>
     </div>
-    <div class="chips"><span class="chip">March 2027</span><span class="chip">Windows</span><span class="chip">Mac</span><span class="chip">Casual</span><span class="chip">Indie</span><span class="chip">Simulation</span><span class="chip">Strategy</span></div>
-    <a class="hero-art" href="https://store.steampowered.com/app/5526030/" aria-label="Button Islands">
-      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/aa92877101864354b76bc7373fe64e4064bd416f/header.jpg" alt="Button Islands store artwork" width="920" height="430">
-    </a>
+    <div class="chips"><span class="chip">Release date: March 2027</span><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">Casual</span><span class="chip">Indie</span><span class="chip">Simulation</span><span class="chip">Strategy</span><span class="chip">Early Access</span></div>
+    <a class="hero-art" href="https://store.steampowered.com/app/5526030/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/aa92877101864354b76bc7373fe64e4064bd416f/header.jpg" alt="Button Islands store artwork" width="920" height="430"></a>
   </div>
 </header>
-
 <main>
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="kicker">Features</span>
+        <h2>What&#x27;s in the game</h2>
+      </div>
+      <ul class="feature-grid">
+        <li><strong class="run">More than 40 button shapes</strong> with rising multipliers. Packing them well is half the game.</li>
+        <li><strong>7 islands</strong>The main board, the energy and battery islands, and four trait islands with rules of their own.</li>
+        <li><strong>Special buttons</strong>Bombs, mirrors, piggy banks, totems, metronomes, fuses, solar panels and counters.</li>
+        <li><strong class="run">Bonus tiles, lines, mosaics and patterns</strong> reward a well planned layout.</li>
+        <li><strong class="run">122 upgrades, 66 perks and 6 active skills</strong>, plus a Workshop to shape your build.</li>
+        <li><strong>Rebuild and ascend</strong>Start fresh with permanent bonuses from a skill tree and climb even higher.</li>
+        <li><strong class="run">Shiny buttons, balloons, contracts, mutators and relics</strong> keep surprising you along the way.</li>
+        <li>Offline earnings, daily rewards, leaderboards and 77 achievements.</li>
+      </ul>
+    </div>
+  </section>
   <section class="block" id="news">
     <div class="wrap">
-     <div class="panel">
       <div class="block-head">
         <span class="kicker">Updates</span>
-        <h2>Fresh off the grid</h2>
-        <p class="block-dek">Pulled from the Steam announcements - this page rebuilds itself when a new one goes up.</p>
+        <h2>Latest updates</h2>
+        <p class="block-dek">From the game&#x27;s Steam announcements. This page updates itself when a new one is posted.</p>
       </div>
       <div class="card-grid">
-      <a class="card" href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110443487">
-        <span class="card-meta"><span>23 Nov 2026</span><span>Community Announcements</span></span>
-        <h3>Button Islands is now on Steam: wishlist today</h3>
-        <p>Hi everyone, Button Islands now has its own page on Steam, and you can add it to your wishlist today. What is Button Islands? A cozy 3D clicker about a floating board full of buttons. Every button you buy comes in a…</p>
-        <span class="more">Read on Steam →</span>
-      </a>
+        <a class="card" href="https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110443487">
+          <span class="card-meta"><span>23 November 2026</span></span>
+          <h3>Button Islands is now on Steam: wishlist today</h3>
+          <p>Hi everyone, Button Islands now has its own page on Steam, and you can add it to your wishlist today. What is Button Islands? A cozy 3D clicker about a floating board full of buttons. Every button you buy comes in a…</p>
+          <span class="more">Read on Steam</span>
+        </a>
       </div>
       <div class="block-more"><a class="btn ghost" href="https://steamcommunity.com/app/5526030/allnews/">All announcements on Steam</a></div>
-     </div>
     </div>
   </section>
-
   <section class="block" id="media">
     <div class="wrap">
-     <div class="panel">
       <div class="block-head">
-        <span class="kicker">Gallery</span>
-        <h2>On the board</h2>
-        <p class="block-dek">11 shots from the board, plus the trailer.</p>
+        <span class="kicker">Screenshots</span>
+        <h2>A look at the game</h2>
+        <p class="block-dek">The trailer and screenshots from the game. Select one to see it full size.</p>
       </div>
       <div class="media-grid">
-      <a class="shot trailer" href="https://store.steampowered.com/app/5526030/">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257498429/d069f4c6f1849ec71a8c7cad35f21deb82ff86da/movie_600x337.jpg" alt="Button Islands trailer" loading="lazy" width="600" height="338">
-      </a>
-      <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/43eecfc35a204e0ebbc6e5c9f5f0412e613fbeec/ss_43eecfc35a204e0ebbc6e5c9f5f0412e613fbeec.1920x1080.jpg">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/43eecfc35a204e0ebbc6e5c9f5f0412e613fbeec/ss_43eecfc35a204e0ebbc6e5c9f5f0412e613fbeec.600x338.jpg" alt="Button Islands screenshot 1" loading="lazy" width="600" height="338">
-      </a>
-      <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/975a8a722d498abef03e688f671f2bc1936b008e/ss_975a8a722d498abef03e688f671f2bc1936b008e.1920x1080.jpg">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/975a8a722d498abef03e688f671f2bc1936b008e/ss_975a8a722d498abef03e688f671f2bc1936b008e.600x338.jpg" alt="Button Islands screenshot 2" loading="lazy" width="600" height="338">
-      </a>
-      <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/0534ff105cd9026120afb2a7ff293bde8913f763/ss_0534ff105cd9026120afb2a7ff293bde8913f763.1920x1080.jpg">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/0534ff105cd9026120afb2a7ff293bde8913f763/ss_0534ff105cd9026120afb2a7ff293bde8913f763.600x338.jpg" alt="Button Islands screenshot 3" loading="lazy" width="600" height="338">
-      </a>
-      <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/f1d80010c3b9050a22ee803da3614a85155edaed/ss_f1d80010c3b9050a22ee803da3614a85155edaed.1920x1080.jpg">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/f1d80010c3b9050a22ee803da3614a85155edaed/ss_f1d80010c3b9050a22ee803da3614a85155edaed.600x338.jpg" alt="Button Islands screenshot 4" loading="lazy" width="600" height="338">
-      </a>
-      <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/da3bb267413c93d5e4d123034f31c6f4b8c764b3/ss_da3bb267413c93d5e4d123034f31c6f4b8c764b3.1920x1080.jpg">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/da3bb267413c93d5e4d123034f31c6f4b8c764b3/ss_da3bb267413c93d5e4d123034f31c6f4b8c764b3.600x338.jpg" alt="Button Islands screenshot 5" loading="lazy" width="600" height="338">
-      </a>
-      <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/f08ad8758f2bb2f609dde8c50646b7c7daaf85be/ss_f08ad8758f2bb2f609dde8c50646b7c7daaf85be.1920x1080.jpg">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/f08ad8758f2bb2f609dde8c50646b7c7daaf85be/ss_f08ad8758f2bb2f609dde8c50646b7c7daaf85be.600x338.jpg" alt="Button Islands screenshot 6" loading="lazy" width="600" height="338">
-      </a>
-      <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/7c81caae3f1bfc3465ce5b48cdf36b1da923fafc/ss_7c81caae3f1bfc3465ce5b48cdf36b1da923fafc.1920x1080.jpg">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/7c81caae3f1bfc3465ce5b48cdf36b1da923fafc/ss_7c81caae3f1bfc3465ce5b48cdf36b1da923fafc.600x338.jpg" alt="Button Islands screenshot 7" loading="lazy" width="600" height="338">
-      </a>
-      <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/7184526995f1e38820a5e5282b23d794429262e4/ss_7184526995f1e38820a5e5282b23d794429262e4.1920x1080.jpg">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/7184526995f1e38820a5e5282b23d794429262e4/ss_7184526995f1e38820a5e5282b23d794429262e4.600x338.jpg" alt="Button Islands screenshot 8" loading="lazy" width="600" height="338">
-      </a>
-      <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/0923c14de7e9780fcca5eed6722de704e9a93303/ss_0923c14de7e9780fcca5eed6722de704e9a93303.1920x1080.jpg">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/0923c14de7e9780fcca5eed6722de704e9a93303/ss_0923c14de7e9780fcca5eed6722de704e9a93303.600x338.jpg" alt="Button Islands screenshot 9" loading="lazy" width="600" height="338">
-      </a>
-      <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/e528d07e870e7010106abafda3ca9d37e6dca368/ss_e528d07e870e7010106abafda3ca9d37e6dca368.1920x1080.jpg">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/e528d07e870e7010106abafda3ca9d37e6dca368/ss_e528d07e870e7010106abafda3ca9d37e6dca368.600x338.jpg" alt="Button Islands screenshot 10" loading="lazy" width="600" height="338">
-      </a>
-      <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/118bb6447f6bd6714bd5b5cfcc6476e0464ec424/ss_118bb6447f6bd6714bd5b5cfcc6476e0464ec424.1920x1080.jpg">
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/118bb6447f6bd6714bd5b5cfcc6476e0464ec424/ss_118bb6447f6bd6714bd5b5cfcc6476e0464ec424.600x338.jpg" alt="Button Islands screenshot 11" loading="lazy" width="600" height="338">
-      </a>
+        <a class="shot trailer" href="https://store.steampowered.com/app/5526030/"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257498429/d069f4c6f1849ec71a8c7cad35f21deb82ff86da/movie_600x337.jpg" alt="Button Islands trailer" width="640" height="360" loading="lazy"></a>
+        <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/43eecfc35a204e0ebbc6e5c9f5f0412e613fbeec/ss_43eecfc35a204e0ebbc6e5c9f5f0412e613fbeec.1920x1080.jpg"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/43eecfc35a204e0ebbc6e5c9f5f0412e613fbeec/ss_43eecfc35a204e0ebbc6e5c9f5f0412e613fbeec.600x338.jpg" alt="Button Islands screenshot 1" width="640" height="360" loading="lazy"></a>
+        <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/975a8a722d498abef03e688f671f2bc1936b008e/ss_975a8a722d498abef03e688f671f2bc1936b008e.1920x1080.jpg"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/975a8a722d498abef03e688f671f2bc1936b008e/ss_975a8a722d498abef03e688f671f2bc1936b008e.600x338.jpg" alt="Button Islands screenshot 2" width="640" height="360" loading="lazy"></a>
+        <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/0534ff105cd9026120afb2a7ff293bde8913f763/ss_0534ff105cd9026120afb2a7ff293bde8913f763.1920x1080.jpg"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/0534ff105cd9026120afb2a7ff293bde8913f763/ss_0534ff105cd9026120afb2a7ff293bde8913f763.600x338.jpg" alt="Button Islands screenshot 3" width="640" height="360" loading="lazy"></a>
+        <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/f1d80010c3b9050a22ee803da3614a85155edaed/ss_f1d80010c3b9050a22ee803da3614a85155edaed.1920x1080.jpg"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/f1d80010c3b9050a22ee803da3614a85155edaed/ss_f1d80010c3b9050a22ee803da3614a85155edaed.600x338.jpg" alt="Button Islands screenshot 4" width="640" height="360" loading="lazy"></a>
+        <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/da3bb267413c93d5e4d123034f31c6f4b8c764b3/ss_da3bb267413c93d5e4d123034f31c6f4b8c764b3.1920x1080.jpg"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/da3bb267413c93d5e4d123034f31c6f4b8c764b3/ss_da3bb267413c93d5e4d123034f31c6f4b8c764b3.600x338.jpg" alt="Button Islands screenshot 5" width="640" height="360" loading="lazy"></a>
+        <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/f08ad8758f2bb2f609dde8c50646b7c7daaf85be/ss_f08ad8758f2bb2f609dde8c50646b7c7daaf85be.1920x1080.jpg"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/f08ad8758f2bb2f609dde8c50646b7c7daaf85be/ss_f08ad8758f2bb2f609dde8c50646b7c7daaf85be.600x338.jpg" alt="Button Islands screenshot 6" width="640" height="360" loading="lazy"></a>
+        <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/7c81caae3f1bfc3465ce5b48cdf36b1da923fafc/ss_7c81caae3f1bfc3465ce5b48cdf36b1da923fafc.1920x1080.jpg"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/7c81caae3f1bfc3465ce5b48cdf36b1da923fafc/ss_7c81caae3f1bfc3465ce5b48cdf36b1da923fafc.600x338.jpg" alt="Button Islands screenshot 7" width="640" height="360" loading="lazy"></a>
+        <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/7184526995f1e38820a5e5282b23d794429262e4/ss_7184526995f1e38820a5e5282b23d794429262e4.1920x1080.jpg"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/7184526995f1e38820a5e5282b23d794429262e4/ss_7184526995f1e38820a5e5282b23d794429262e4.600x338.jpg" alt="Button Islands screenshot 8" width="640" height="360" loading="lazy"></a>
+        <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/0923c14de7e9780fcca5eed6722de704e9a93303/ss_0923c14de7e9780fcca5eed6722de704e9a93303.1920x1080.jpg"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/0923c14de7e9780fcca5eed6722de704e9a93303/ss_0923c14de7e9780fcca5eed6722de704e9a93303.600x338.jpg" alt="Button Islands screenshot 9" width="640" height="360" loading="lazy"></a>
+        <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/e528d07e870e7010106abafda3ca9d37e6dca368/ss_e528d07e870e7010106abafda3ca9d37e6dca368.1920x1080.jpg"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/e528d07e870e7010106abafda3ca9d37e6dca368/ss_e528d07e870e7010106abafda3ca9d37e6dca368.600x338.jpg" alt="Button Islands screenshot 10" width="640" height="360" loading="lazy"></a>
+        <a class="shot" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/118bb6447f6bd6714bd5b5cfcc6476e0464ec424/ss_118bb6447f6bd6714bd5b5cfcc6476e0464ec424.1920x1080.jpg"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5526030/118bb6447f6bd6714bd5b5cfcc6476e0464ec424/ss_118bb6447f6bd6714bd5b5cfcc6476e0464ec424.600x338.jpg" alt="Button Islands screenshot 11" width="640" height="360" loading="lazy"></a>
       </div>
-     </div>
     </div>
   </section>
-
   <section class="block" id="guide">
     <div class="wrap">
-     <div class="panel">
       <div class="block-head">
         <span class="kicker">Guide</span>
-        <h2>How it all works</h2>
-        <p class="block-dek">Every window, mechanic and feature of the game in plain words: the same guide the game shows in its Guide panel.</p>
+        <h2>Player guide</h2>
+        <p class="block-dek">Every system in the game explained in plain words, in each language the game supports. Pick yours:</p>
       </div>
-      <div class="legal-row">
-        <a class="btn" href="player_guide_en.html">Read the guide</a>
+      <div class="lang-grid">
+        <a class="lang-card" href="player_guide_en.html" hreflang="en" lang="en"><img class="lang-flag" src="/assets/flags/en.svg" alt="" width="36" height="24" loading="lazy"><span>English</span></a>
+        <a class="lang-card" href="player_guide_tr.html" hreflang="tr" lang="tr"><img class="lang-flag" src="/assets/flags/tr.svg" alt="" width="36" height="24" loading="lazy"><span>Türkçe</span></a>
+        <a class="lang-card" href="player_guide_fr.html" hreflang="fr" lang="fr"><img class="lang-flag" src="/assets/flags/fr.svg" alt="" width="36" height="24" loading="lazy"><span>Français</span></a>
+        <a class="lang-card" href="player_guide_it.html" hreflang="it" lang="it"><img class="lang-flag" src="/assets/flags/it.svg" alt="" width="36" height="24" loading="lazy"><span>Italiano</span></a>
+        <a class="lang-card" href="player_guide_de.html" hreflang="de" lang="de"><img class="lang-flag" src="/assets/flags/de.svg" alt="" width="36" height="24" loading="lazy"><span>Deutsch</span></a>
+        <a class="lang-card" href="player_guide_es.html" hreflang="es" lang="es"><img class="lang-flag" src="/assets/flags/es.svg" alt="" width="36" height="24" loading="lazy"><span>Español (España)</span></a>
+        <a class="lang-card" href="player_guide_es_la.html" hreflang="es-419" lang="es-419"><img class="lang-flag" src="/assets/flags/es_la.svg" alt="" width="36" height="24" loading="lazy"><span>Español (Latinoamérica)</span></a>
+        <a class="lang-card" href="player_guide_pt.html" hreflang="pt-PT" lang="pt-PT"><img class="lang-flag" src="/assets/flags/pt.svg" alt="" width="36" height="24" loading="lazy"><span>Português (Portugal)</span></a>
+        <a class="lang-card" href="player_guide_pt_br.html" hreflang="pt-BR" lang="pt-BR"><img class="lang-flag" src="/assets/flags/pt_br.svg" alt="" width="36" height="24" loading="lazy"><span>Português (Brasil)</span></a>
+        <a class="lang-card" href="player_guide_nl.html" hreflang="nl" lang="nl"><img class="lang-flag" src="/assets/flags/nl.svg" alt="" width="36" height="24" loading="lazy"><span>Nederlands</span></a>
+        <a class="lang-card" href="player_guide_da.html" hreflang="da" lang="da"><img class="lang-flag" src="/assets/flags/da.svg" alt="" width="36" height="24" loading="lazy"><span>Dansk</span></a>
+        <a class="lang-card" href="player_guide_no.html" hreflang="nb" lang="nb"><img class="lang-flag" src="/assets/flags/no.svg" alt="" width="36" height="24" loading="lazy"><span>Norsk</span></a>
+        <a class="lang-card" href="player_guide_sv.html" hreflang="sv" lang="sv"><img class="lang-flag" src="/assets/flags/sv.svg" alt="" width="36" height="24" loading="lazy"><span>Svenska</span></a>
+        <a class="lang-card" href="player_guide_fi.html" hreflang="fi" lang="fi"><img class="lang-flag" src="/assets/flags/fi.svg" alt="" width="36" height="24" loading="lazy"><span>Suomi</span></a>
+        <a class="lang-card" href="player_guide_pl.html" hreflang="pl" lang="pl"><img class="lang-flag" src="/assets/flags/pl.svg" alt="" width="36" height="24" loading="lazy"><span>Polski</span></a>
+        <a class="lang-card" href="player_guide_cs.html" hreflang="cs" lang="cs"><img class="lang-flag" src="/assets/flags/cs.svg" alt="" width="36" height="24" loading="lazy"><span>Čeština</span></a>
+        <a class="lang-card" href="player_guide_hu.html" hreflang="hu" lang="hu"><img class="lang-flag" src="/assets/flags/hu.svg" alt="" width="36" height="24" loading="lazy"><span>Magyar</span></a>
+        <a class="lang-card" href="player_guide_ro.html" hreflang="ro" lang="ro"><img class="lang-flag" src="/assets/flags/ro.svg" alt="" width="36" height="24" loading="lazy"><span>Română</span></a>
+        <a class="lang-card" href="player_guide_bg.html" hreflang="bg" lang="bg"><img class="lang-flag" src="/assets/flags/bg.svg" alt="" width="36" height="24" loading="lazy"><span>Български</span></a>
+        <a class="lang-card" href="player_guide_el.html" hreflang="el" lang="el"><img class="lang-flag" src="/assets/flags/el.svg" alt="" width="36" height="24" loading="lazy"><span>Ελληνικά</span></a>
+        <a class="lang-card" href="player_guide_ru.html" hreflang="ru" lang="ru"><img class="lang-flag" src="/assets/flags/ru.svg" alt="" width="36" height="24" loading="lazy"><span>Русский</span></a>
+        <a class="lang-card" href="player_guide_uk.html" hreflang="uk" lang="uk"><img class="lang-flag" src="/assets/flags/uk.svg" alt="" width="36" height="24" loading="lazy"><span>Українська</span></a>
+        <a class="lang-card" href="player_guide_zh_hans.html" hreflang="zh-Hans" lang="zh-Hans"><img class="lang-flag" src="/assets/flags/zh_hans.svg" alt="" width="36" height="24" loading="lazy"><span>简体中文</span></a>
+        <a class="lang-card" href="player_guide_zh_hant.html" hreflang="zh-Hant" lang="zh-Hant"><img class="lang-flag" src="/assets/flags/zh_hant.svg" alt="" width="36" height="24" loading="lazy"><span>繁體中文</span></a>
+        <a class="lang-card" href="player_guide_ja.html" hreflang="ja" lang="ja"><img class="lang-flag" src="/assets/flags/ja.svg" alt="" width="36" height="24" loading="lazy"><span>日本語</span></a>
+        <a class="lang-card" href="player_guide_ko.html" hreflang="ko" lang="ko"><img class="lang-flag" src="/assets/flags/ko.svg" alt="" width="36" height="24" loading="lazy"><span>한국어</span></a>
+        <a class="lang-card" href="player_guide_th.html" hreflang="th" lang="th"><img class="lang-flag" src="/assets/flags/th.svg" alt="" width="36" height="24" loading="lazy"><span>ไทย</span></a>
+        <a class="lang-card" href="player_guide_vi.html" hreflang="vi" lang="vi"><img class="lang-flag" src="/assets/flags/vi.svg" alt="" width="36" height="24" loading="lazy"><span>Tiếng Việt</span></a>
+        <a class="lang-card" href="player_guide_id.html" hreflang="id" lang="id"><img class="lang-flag" src="/assets/flags/id.svg" alt="" width="36" height="24" loading="lazy"><span>Bahasa Indonesia</span></a>
+        <a class="lang-card" href="player_guide_ms.html" hreflang="ms" lang="ms"><img class="lang-flag" src="/assets/flags/ms.svg" alt="" width="36" height="24" loading="lazy"><span>Bahasa Melayu</span></a>
+        <a class="lang-card" href="player_guide_ar.html" hreflang="ar" lang="ar" dir="rtl"><img class="lang-flag" src="/assets/flags/ar.svg" alt="" width="36" height="24" loading="lazy"><span>العربية</span></a>
       </div>
-     </div>
     </div>
   </section>
-
   <section class="block" id="legal">
     <div class="wrap">
-     <div class="panel">
       <div class="block-head">
         <span class="kicker">Legal</span>
-        <h2>The small print</h2>
-        <p class="block-dek">What data the game collects, and the rules for using it.</p>
+        <h2>Privacy and terms</h2>
+        <p class="block-dek">What data the game handles and the rules for playing it.</p>
       </div>
       <div class="legal-row">
-        <a class="btn ghost" href="privacy-policy.html">Privacy Policy</a>
-        <a class="btn ghost" href="terms-of-service.html">Terms of Service</a>
+        <a class="btn ghost" href="privacy-policy.html" hreflang="en">Privacy Policy</a>
+        <a class="btn ghost" href="terms-of-service.html" hreflang="en">Terms of Service</a>
+        <a class="btn ghost" href="mailto:tinydepthstudio@gmail.com">Email support</a>
+        <a class="btn ghost" href="https://steamcommunity.com/app/5526030/discussions/">Steam discussions</a>
       </div>
-     </div>
     </div>
   </section>
 </main>
-
 <div class="wrap">
   <footer class="site">
     <span>© 2026 <a href="https://tiny-depth-studio.github.io/">Tiny Depth Studio</a> · <a href="mailto:tinydepthstudio@gmail.com">tinydepthstudio@gmail.com</a></span>
-    <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-of-service.html">Terms of Service</a> · Updated 23 Nov 2026</span>
+    <span><a href="privacy-policy.html" hreflang="en">Privacy Policy</a> · <a href="terms-of-service.html" hreflang="en">Terms of Service</a> · Updated 23 November 2026</span>
   </footer>
 </div>
-
 </body>
 </html>

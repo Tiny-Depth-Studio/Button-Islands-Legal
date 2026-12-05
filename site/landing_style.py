@@ -1,8 +1,8 @@
-"""Stylesheets for the generated landing page, the 404 page and the guide page.
+"""Stylesheet of every generated page (written to assets/site.css): landing pages, player guides, 404.
 
 The studio's shared base (base_style.py, the same file on every Tiny Depth Studio site) plus the Button Islands
 theme: calm, under the game's sky. A fixed blue-to-pale sky with soft cloud glows, navy text, white panels with
-hairline borders, flat blue buttons; the game's wordmark colours show only as a thin strip under the top bar. No
+hairline borders, flat blue buttons; white cards over the sky; the game's wordmark colours show only as a thin strip under the top bar. No
 images and no web fonts.
 """
 
@@ -78,56 +78,18 @@ THEME = """
   .chip.hot { color: var(--accent); border-color: var(--sky-strong); }
   .hero-art { border-color: var(--line); box-shadow: var(--shadow); }
 
-  section.block { padding: clamp(2.4rem, 7vw, 4rem) 0; }
-  section.block + section.block { border-top: none; }
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: clamp(1.8rem, 5vw, 2.8rem) clamp(1.2rem, 4vw, 2.6rem);
-    box-shadow: var(--shadow);
-  }
-  a.card:hover, .shot:hover { border-color: var(--sky-strong); background: var(--card); }
-  .shot { background: var(--bg-soft); }
+  .hero-bg { opacity: 0.2; filter: blur(22px) saturate(130%); transform: scale(1.12); }
+  section.block + section.block { border-top-color: rgba(20, 32, 56, 0.08); }
+  .card, .lang-card, .feature-grid li, .topic, .strategy-stage, .callout { background: var(--surface); box-shadow: var(--shadow); }
+  a.card:hover, .lang-card:hover { background: var(--surface); border-color: var(--sky-strong); }
+  .shot { background: var(--bg-soft); box-shadow: var(--shadow); }
+  .shot:hover { border-color: var(--sky-strong); }
+  .lang-list { background: var(--surface); }
+  .guide-toc { padding: 0.8rem 0.4rem; border-radius: var(--radius); background: rgba(255, 255, 255, 0.85); box-shadow: var(--shadow); }
+  .guide-head { border-bottom-color: rgba(20, 32, 56, 0.12); }
+  .guide-head .kicker, .guide-head h1 { color: var(--on-sky); }
 
   footer.site { border-top: none; color: var(--text-dim); }
 """
 
 CSS = BASE_CSS + THEME
-
-GUIDE_CSS = CSS + """
-  /* ---------- guide ---------- */
-  .toc {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 0.5rem;
-    text-align: left;
-  }
-  .toc a {
-    display: block;
-    padding: 0.55rem 0.85rem;
-    border-radius: var(--radius-btn);
-    border: 1px solid var(--line);
-    background: var(--bg-soft);
-    color: var(--text);
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: border-color 0.15s ease;
-  }
-  .toc a:hover { color: var(--text); border-color: var(--sky-strong); }
-  .topics { display: grid; gap: 1rem; text-align: left; }
-  .topic {
-    padding: 1.3rem 1.4rem;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: var(--bg-soft);
-    scroll-margin-top: 5rem;
-  }
-  .topic h3 { font-size: 1.2rem; line-height: 1.3; }
-  .topic p { margin: 0.6rem 0 0; color: var(--text-dim); font-size: 0.98rem; }
-  .topic .to-top { display: inline-block; margin-top: 0.8rem; font-size: 0.82rem; font-weight: 600; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .toc a { transition: none; }
-  }
-"""

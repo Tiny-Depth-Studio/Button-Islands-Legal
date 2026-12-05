@@ -34,11 +34,12 @@ jobs:
       - name: Fetch store data and announcements
         run: python site/steam.py
 
-      - name: Rebuild the landing page
+      - name: Rebuild the pages and the player guides
         run: python site/build_site.py
 
       - name: Commit if anything changed
         run: |
+          git add --intent-to-add -- '*.html'
           git add --intent-to-add site/data/steam.json 2>/dev/null || true
           if git diff --quiet; then
             echo "Steam data unchanged, nothing to commit."
@@ -54,7 +55,8 @@ jobs:
           git fetch --depth=1 origin main
           git reset --mixed FETCH_HEAD
 
-          git add index.html 404.html player_guide_en.html privacy-policy.html terms-of-service.html
+          # Every page: index.html, <language>/index.html, player_guide_<language>.html, 404.html and the legal pages.
+          git add -- '*.html' assets/site.css
           if [ -f site/data/steam.json ]; then git add site/data/steam.json; fi
           if git diff --cached --quiet; then
             echo "Nothing new once synced with main."

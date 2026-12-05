@@ -1,17 +1,24 @@
-"""Copy the in-game guide into site/data/guide.json.
+"""Copy the in-game guide, in every game language, into site/data/guide.json.
 
-The guide page (player_guide_en.html) shows the same topics, in the same order and with
-the same English text as the Guide panel of the game. The game repository is
-the source: its GuideConfig asset holds the topic order, and the localization
-source Tools/Localization/expansion.json holds the English names and bodies
-(keys game.guide.<id>.name and game.guide.<id>.body, paragraphs split at new
-lines). Run this after the guide changes in the game, then build the site.
+The guide pages (player_guide_<code>.html) show the same topics, in the same order and with the same text as the
+Guide panel of the game. The game repository is the source:
+
+  Assets/_Game/Data/Guide/GuideConfig.asset            topic order
+  .../LocalizationSystem/Scripts/Utils/Tables/ExpansionTextTable.cs
+                                                       English: table.Add(GameTextKeys.GuideTopicName("<id>"), "...")
+  .../LocalizationSystem/Scripts/Utils/Translations/*.cs
+                                                       every other language: table.AddTranslation(Id,
+                                                       GameTextKeys.GuideTopicName("<id>"), "..."), the file's
+                                                       language in "const Language Id = Language.<Name>"
+
+Bodies are split into paragraphs at new lines. A language that misses a topic fails the run, so a page never mixes
+two languages.
 
 Run:  python site/extract.py [path to the game repository]
-Without a path it looks for the sibling checkout Button-Islands-Game.
-Reads local files only.
+Without a path it looks for the sibling checkout Button-Islands-Game. Reads local files only.
 """
 
+import glob
 import io
 import json
 import os
@@ -23,7 +30,22 @@ ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "data", "guide.json")
 SIBLINGS = ["Button-Islands-Game"]
 CONFIG = os.path.join("Assets", "_Game", "Data", "Guide", "GuideConfig.asset")
-TEXTS = os.path.join("Tools", "Localization", "expansion.json")
+UTILS = os.path.join("Assets", "_Game", "Scripts", "Systems", "LocalizationSystem", "Scripts", "Utils")
+ENGLISH = os.path.join(UTILS, "Tables", "ExpansionTextTable.cs")
+TRANSLATIONS = os.path.join(UTILS, "Translations")
+
+# Language enum of the game -> language code of the studio's sites.
+CODES = {
+    "Turkish": "tr", "French": "fr", "Italian": "it", "German": "de", "Spanish": "es", "SpanishLatinAmerica": "es_la",
+    "Portuguese": "pt", "PortugueseBrazil": "pt_br", "Dutch": "nl", "Danish": "da", "Norwegian": "no",
+    "Swedish": "sv", "Finnish": "fi", "Polish": "pl", "Czech": "cs", "Hungarian": "hu", "Romanian": "ro",
+    "Bulgarian": "bg", "Greek": "el", "Russian": "ru", "Ukrainian": "uk", "ChineseSimplified": "zh_hans",
+    "ChineseTraditional": "zh_hant", "Japanese": "ja", "Korean": "ko", "Thai": "th", "Vietnamese": "vi",
+    "Indonesian": "id", "Malay": "ms", "Arabic": "ar",
+}
+
+STRING = r'"((?:[^"\\]|\\.)*)"'
+ENTRY = re.compile(r'GameTextKeys\.GuideTopic(Name|Body)\("([a-z0-9_]+)"\),\s*' + STRING)
 
 
 def find_game(argv):
@@ -36,41 +58,49 @@ def find_game(argv):
     raise SystemExit("Game repository not found; pass its path.")
 
 
+def unescape(literal):
+    return json.loads('"' + literal.replace("\\'", "'") + '"')
+
+
 def topic_ids(game):
     text = io.open(os.path.join(game, CONFIG), encoding="utf-8").read()
     return re.findall(r"^  - id: (\S+)\s*$", text, re.M)
 
 
-def english_texts(game):
-    data = json.load(io.open(os.path.join(game, TEXTS), encoding="utf-8"))
-    pattern = re.compile(r'^GameTextKeys\.GuideTopic(Name|Body)\("([a-z0-9_]+)"\)$')
-    texts = {}
-    for entry in data["entries"]:
-        match = pattern.match(entry.get("expr", ""))
-        if match:
-            texts[(match.group(2), match.group(1))] = entry["en"]
-    return texts
+def entries(path, texts):
+    for kind, topic, literal in ENTRY.findall(io.open(path, encoding="utf-8-sig").read()):
+        texts[(topic, kind)] = unescape(literal)
+
+
+def all_texts(game):
+    result = {"en": {}}
+    entries(os.path.join(game, ENGLISH), result["en"])
+    for path in sorted(glob.glob(os.path.join(game, TRANSLATIONS, "*.cs"))):
+        match = re.search(r"const Language Id = Language\.(\w+);", io.open(path, encoding="utf-8-sig").read())
+        if not match or match.group(1) not in CODES:
+            continue
+        entries(path, result.setdefault(CODES[match.group(1)], {}))
+    return result
 
 
 def main():
     game = find_game(sys.argv)
-    texts = english_texts(game)
-    topics = []
-    for topic_id in topic_ids(game):
-        name = texts.get((topic_id, "Name"))
-        body = texts.get((topic_id, "Body"))
-        if not name or not body:
-            raise SystemExit("Guide topic '{0}' has no English text.".format(topic_id))
-        topics.append({
-            "id": topic_id,
-            "name": name,
-            "paragraphs": [line for line in body.split("\n") if line.strip()],
-        })
-    if not topics:
+    ids = topic_ids(game)
+    if not ids:
         raise SystemExit("GuideConfig lists no topics.")
+    languages = {}
+    for code, texts in all_texts(game).items():
+        topics = []
+        for topic_id in ids:
+            name, body = texts.get((topic_id, "Name")), texts.get((topic_id, "Body"))
+            if not name or not body:
+                raise SystemExit("Guide topic '{0}' has no {1} text.".format(topic_id, code))
+            topics.append({"id": topic_id, "name": name,
+                           "paragraphs": [line.strip() for line in body.split("\n") if line.strip()]})
+        languages[code] = topics
     io.open(OUT, "w", encoding="utf-8", newline="\n").write(
-        json.dumps({"topics": topics}, ensure_ascii=False, indent=2) + "\n")
-    print("guide.json: {0} topics".format(len(topics)))
+        json.dumps({"order": ids, "languages": languages}, ensure_ascii=False, indent=1) + "\n")
+    print("guide.json: {0} topics in {1} languages".format(len(ids), len(languages)))
 
 
 if __name__ == "__main__":

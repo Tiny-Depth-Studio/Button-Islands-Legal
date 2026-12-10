@@ -196,7 +196,7 @@
   <a class="back-link" href="index.html">← Button Islands</a>
   <div class="eyebrow">Tiny Depth Studio · Legal</div>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: December 2026</p>
+  <p class="updated">Last updated: 10 December 2026</p>
 
   <p class="lede">This Privacy Policy explains what data Button Islands collects, why we collect it, who processes it on our behalf, and the choices you have. It covers the game client and the online services behind it. If you play in the European Economic Area or the United Kingdom, it also describes your rights under the GDPR; if you play in Turkey, the same rights apply under the Turkish Personal Data Protection Law No. 6698 (KVKK).</p>
 
@@ -212,13 +212,14 @@
       <ul>
         <li><strong>Your Steam ID, profile name and country.</strong> You sign in through Steam, so your Steam account number identifies you to our servers. We also store your Steam profile name and the country Steam reports for your connection with your account.</li>
         <li><strong>Leaderboards.</strong> Your scores on the in-game leaderboards (such as lifetime earnings, highest combo and play hours) are uploaded to Steam leaderboards, where other players can see them next to your Steam profile name.</li>
-        <li><strong>Game progress.</strong> Your board, buttons, upgrades, perks, prestige, achievements, statistics and settings are stored on your device. We do not store your gameplay progress on our servers.</li>
+        <li><strong>Game progress.</strong> Your board, buttons, upgrades, perks, prestige, achievements, statistics and settings are stored on your device and, if you have Steam Cloud enabled, in your Steam Cloud storage. We do not store your gameplay progress on our servers.</li>
+        <li><strong>Other files on your device.</strong> Next to the save, the game keeps a backup copy of it, a record of how long each step of the last quit took (<code>quit_trace.txt</code>), and copies of saves that could not be read or that were made by a different version of the game (<code>corrupt_save_*</code>, <code>future_save_*</code>, <code>migration_save_*</code>), so that progress can be recovered. Only the save and its backup are synchronised through Steam Cloud; the other files stay on your device. If the last quit did not finish, its step timings are included in an error report, but only if you consent to analytics (section 04).</li>
         <li><strong>Diamond balance.</strong> Diamonds are held on our servers, together with a ledger of every transaction that changed your balance.</li>
         <li><strong>Purchases.</strong> When you buy diamonds through Steam we record the Steam order and transaction numbers, which product was bought, the price and currency, and when it was verified and delivered. If Steam later reports the order as refunded or charged back, we record that as well. Payment itself is handled entirely by Steam &mdash; we never see or store your card or payment details.</li>
         <li><strong>Play sessions.</strong> When you start and stop playing, our servers record the start and end time of the session, your platform and the game version.</li>
         <li><strong>Technical data.</strong> The IP address your device uses to reach our servers, which our hosting provider processes to deliver each request. If a purchase or request is refused as invalid or suspicious, we keep the IP address and the request with that record. If we restrict an account for breaking the Terms of Service, we keep a record of the restriction and its reason.</li>
         <li><strong>Anti-cheat reports.</strong> If the game detects that its memory was edited or that its clock runs faster than your computer&rsquo;s, it sends a report with the type of check, the platform and the game version. A report removes your scores from the leaderboards and blocks new ones: for one day the first time, seven days the second time, and for good the third time. We keep a count of these blocks.</li>
-        <li><strong>Feedback you choose to send.</strong> When you press Send on the in-game feedback page, your message, the game version and one line about where you are in the game (island stage, current goal, rebuilds, ascensions, play time and game language) are submitted to a Google Form and stored in Google&rsquo;s systems. Nothing is sent until you press Send, and feedback is not public.</li>
+        <li><strong>Feedback you choose to send.</strong> When you press Send on the in-game feedback page, your message, the game version and one line about where you are in the game (island stage, current goal and the number of goals done in that stage, rebuilds, ascensions, total play time, current session length and game language) are submitted to a Google Form and stored in Google&rsquo;s systems. Nothing is sent until you press Send, and feedback is not public.</li>
         <li><strong>Analytics data and error reports.</strong> Only if you consent &mdash; see section 04.</li>
       </ul>
     </section>
@@ -229,14 +230,25 @@
         <li><strong>To run the game</strong> &mdash; signing you in, delivering what you buy, keeping your diamond balance correct, and showing leaderboards and achievements. Legal basis: performance of our agreement with you.</li>
         <li><strong>To keep the game working and fair</strong> &mdash; preventing duplicate or fraudulent transactions, taking back diamonds from purchases that Steam refunded or charged back, enforcing the Terms of Service, keeping an auditable record of purchases, and understanding server load from play sessions. Legal basis: our legitimate interest in a working, non-exploitable game, and our legal obligation to keep transaction records.</li>
         <li><strong>To answer your feedback</strong> &mdash; reading and following up on what you send us from the feedback page. Legal basis: our legitimate interest in improving the game, and your choice to send it.</li>
-        <li><strong>To understand how the game is played and improve it</strong> &mdash; balancing the economy, seeing where players get stuck, measuring which features are used and fixing errors. Legal basis: your consent.</li>
+        <li><strong>To understand how the game is played and improve it</strong> &mdash; balancing the economy, seeing where players get stuck, measuring which features are used, checking how the game runs on different hardware and fixing errors. Legal basis: your consent.</li>
       </ul>
     </section>
 
     <section>
       <h2><span class="num">04</span>Analytics and Your Consent</h2>
-      <p>Once the game has loaded for the first time, we ask whether you want to share usage data. Analytics is <strong>off until you say yes</strong>: if you decline, no analytics data leaves your device.</p>
-      <p>If you accept, we use <strong>GameAnalytics</strong> (GameAnalytics A/S, Denmark) as our analytics provider. The data sent is linked to your Steam ID, so it is not anonymous. It includes your in-game progress and balances, purchases (product, price and currency), session length, device and platform information, and error reports (the error message and the first line of its technical stack trace).</p>
+      <p>Once the game has loaded for the first time, we ask whether you want to share usage data. Analytics is <strong>off until you say yes</strong>: while the question is open, gameplay data and error reports wait in the game&rsquo;s memory; if you decline, they are discarded and no analytics data leaves your device.</p>
+      <p>If you accept, we use <strong>GameAnalytics</strong> (GameAnalytics A/S, Denmark) as our analytics provider. Once you have accepted, the game gives GameAnalytics your Steam ID as your user ID (or, if Steam is not running, GameAnalytics uses a random ID of its own), so the data is linked to your Steam account and is not anonymous. It includes:</p>
+      <ul>
+        <li><strong>Gameplay and progress</strong> &mdash; island stages and goals reached, rebuilds and ascensions, tutorial steps, achievements, quests and contracts, the features, perks and upgrades you use, the help topics you read, and how long you spend on the same goal without moving forward.</li>
+        <li><strong>Tracked currencies</strong> &mdash; chips, cores, diamonds and dust you earn and spend, with what they were earned from or spent on.</li>
+        <li><strong>Store and purchases</strong> &mdash; when you open the store, whether a purchase is started, cancelled or fails, and for each completed purchase the product, its price in cents and its currency.</li>
+        <li><strong>Sessions</strong> &mdash; when each session starts and ends, its length, your total play time, what a session contained (for example upgrades bought and buttons broken), and how long you stay idle without quitting.</li>
+        <li><strong>Settings</strong> &mdash; the settings you play with and change, such as language, graphics quality, frame rate limit, display mode and the on/off options.</li>
+        <li><strong>Player group</strong> &mdash; three broad labels attached to every event: a range for your number of rebuilds, your current island stage, and whether real money has been spent on this save.</li>
+        <li><strong>Demo and feedback</strong> &mdash; in the demo, where and when it ends and how you answer the wishlist and feedback prompts; and whether feedback you send reached us (never its text).</li>
+        <li><strong>Device and performance</strong> &mdash; device and platform information, the game version, your hardware in broad classes (memory, graphics memory, graphics card maker, number of processor cores and screen resolution range), and how smoothly the game runs (frame rate and stutters).</li>
+        <li><strong>Error reports</strong> &mdash; the place in the game&rsquo;s code where an error happened, the error message and the game scene, with your user folder name removed from file paths, and short codes for problems caused by your computer rather than the game (for example a missing audio device or a full disk).</li>
+      </ul>
       <p>You can change your mind at any time in <em>Settings &rarr; Gameplay</em>. Withdrawing consent stops any further analytics from being sent. It does not affect data already collected while consent was in place, and it does not affect the rest of the game.</p>
       <p>We do not use this data for advertising, and we do not sell it.</p>
     </section>
@@ -245,7 +257,7 @@
       <h2><span class="num">05</span>Service Providers</h2>
       <p>We use the following providers, who process data on our behalf or under their own policies:</p>
       <ul>
-        <li><strong>Valve / Steamworks</strong> &mdash; sign-in, achievements, leaderboards and all payment processing.</li>
+        <li><strong>Valve / Steamworks</strong> &mdash; sign-in, cloud saves, achievements, leaderboards and all payment processing.</li>
         <li><strong>Supabase</strong> &mdash; hosting for our game servers and the database holding your account, diamond balances, purchase records and play sessions, located in the European Union.</li>
         <li><strong>Google</strong> &mdash; Google Forms receives the feedback you choose to send from the game.</li>
         <li><strong>GameAnalytics</strong> &mdash; analytics and error reports, only if you have given consent.</li>
@@ -269,7 +281,7 @@
         <li><strong>Analytics data and error reports</strong> &mdash; retained by GameAnalytics under its own retention schedule.</li>
         <li><strong>Feedback</strong> &mdash; kept in Google Forms for as long as we need it to follow up, and deleted on request.</li>
         <li><strong>Leaderboard scores</strong> &mdash; held by Steam under Valve&rsquo;s own policy.</li>
-        <li><strong>Local save data</strong> &mdash; stays on your device until you delete it.</li>
+        <li><strong>Local save data</strong> &mdash; stays on your device and in Steam Cloud until you delete it. The game keeps only the newest few copies of unreadable or other-version saves, and deletes the quit record the next time it starts.</li>
       </ul>
     </section>
 

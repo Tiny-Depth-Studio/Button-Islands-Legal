@@ -34,7 +34,8 @@ GAME_FIELDS = """
   store: url, live, free, coming_soon, release (Steam's text), platforms, genres, discussions (url or "")
   header (920x430 store art, url or path), hero (background image, url or path; defaults to header)
   favicon (path or ""), image_hosts (extra img-src origins), chips (extra chip keys: controller, cloud, ...)
-  store_text: {code: {short, features}}, news: {code: [{title, summary, date, url}]}, news_hub (url)
+  store_text: {code: {short, features}}, news: {code: [{title, summary, date, url, lang}]}, news_hub (url)
+    (lang: optional HTML language of an item's title and summary, for items not in the page's language)
   media: [{thumb, full, trailer}], guide_codes (languages with a player_guide_<code>.html page)
 """
 
@@ -226,15 +227,20 @@ def feature_items(features, code):
 
 
 def news_cards(game, text, code):
+    page_lang = game["site"].language(code).html
     cards = []
     for item in game.get("news", {}).get(code, [])[:NEWS_SHOWN]:
+        # An item in another language (English announcements on the Arabic page) carries its own lang, and dir="auto"
+        # so a left-to-right text on a right-to-left page keeps its trailing "..." and full stops at its own end.
+        lang = item.get("lang")
+        own = ' lang="{0}" dir="auto"'.format(esc(lang)) if lang and lang != page_lang else ""
         cards.append("""        <a class="card" href="{url}">
           <span class="card-meta"><span>{date}</span></span>
-          <h3>{title}</h3>
-          <p>{summary}</p>
+          <h3{own}>{title}</h3>
+          <p{own}>{summary}</p>
           <span class="more">{read}</span>
         </a>""".format(url=esc(item["url"]), date=esc(text.date(item["date"])), title=esc(item["title"]),
-                       summary=esc(item["summary"]), read=text.html("news.read")))
+                       summary=esc(item["summary"]), read=text.html("news.read"), own=own))
     return cards
 
 

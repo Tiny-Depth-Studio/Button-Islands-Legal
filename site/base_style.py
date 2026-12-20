@@ -311,7 +311,10 @@ BASE_CSS = """
   .shot:hover { transform: translateY(-3px); border-color: var(--line-strong); }
   .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.35s ease; }
   .shot:hover img { transform: scale(1.04); }
-  .shot.trailer { grid-column: span 2; }
+  /* The trailer takes two columns and two rows, so the two screenshots beside it stack to its height instead of one
+     of them standing alone in a row as tall as the trailer. */
+  .shot.trailer { grid-column: span 2; grid-row: span 2; }
+  .shot.trailer img { height: 100%; }
   .shot.trailer::after {
     content: "\\25B6";
     position: absolute;
@@ -502,7 +505,7 @@ BASE_CSS = """
   @media (max-width: 860px) {
     .topbar-inner { grid-template-columns: 1fr auto; }
     .topbar-nav { display: none; }
-    .shot.trailer { grid-column: span 1; }
+    .shot.trailer { grid-column: span 1; grid-row: span 1; }
     .guide { grid-template-columns: 1fr; }
     .guide-toc { display: none; }
     .guide-toc-mobile { display: block; }

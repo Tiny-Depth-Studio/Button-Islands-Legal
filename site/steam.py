@@ -49,12 +49,18 @@ def fetch(url):
 
 
 def plain_text(markup):
-    text = re.sub(r"<br\s*/?>", " ", markup, flags=re.I)
+    # Embedded media first, whole: an [img src="{STEAM_CLAN_IMAGE}/..."] tag is longer than the generic tag pattern
+    # below allows, so it would otherwise land in the excerpt as raw text.
+    text = re.sub(r"\[(img|previewyoutube|video)\b[^\]]*\].*?\[/\1\]", " ", markup, flags=re.I | re.S)
+    text = re.sub(r"\[(img|previewyoutube|video)\b[^\]]*\]", " ", text, flags=re.I)
+    text = re.sub(r"<br\s*/?>", " ", text, flags=re.I)
     text = re.sub(r"</(p|div|h\d|li)>", " ", text, flags=re.I)
     text = re.sub(r"\[/?[^\]]{1,40}\]", " ", text)
     text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text)
-    return re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", text).strip()
+    # A tag closed right before a full stop ("[b]March 1, 2027[/b].") leaves a space in front of it.
+    return re.sub(r" ([.,;:!?])", r"\1", text)
 
 
 def excerpt(contents, title):
@@ -65,7 +71,7 @@ def excerpt(contents, title):
         return text
     cut = text[:EXCERPT_CHARS]
     space = cut.rfind(" ")
-    return (cut[:space] if space > EXCERPT_CHARS * 0.6 else cut).rstrip(" ,;:-") + "…"
+    return (cut[:space] if space > EXCERPT_CHARS * 0.6 else cut).rstrip(" ,;:-.") + "…"
 
 
 def collect_news():

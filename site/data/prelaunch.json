@@ -3,7 +3,12 @@
     "developers": [
       "Tiny Depth Studio"
     ],
-    "genres": [],
+    "genres": [
+      "Casual",
+      "Indie",
+      "Simulation",
+      "Strategy"
+    ],
     "header_image": "",
     "id": 5526030,
     "is_free": false,
@@ -11,8 +16,8 @@
     "platforms": [
       "windows"
     ],
-    "release_date": "",
-    "short_description": "Buy block-shaped buttons, fit them onto a floating board and click them for cash. Harder shapes pay bigger multipliers. Coat buttons in 40 materials, let rabbits, drones and a repair robot work for you, ride out storms and meteor showers, and grow your board until the giant final button fits.",
+    "release_date": "1 Feb 2027",
+    "short_description": "Buy block-shaped buttons, fit them onto a floating board and click them for cash. Harder shapes pay bigger multipliers. Coat buttons in 40 materials, let rabbits, drones and a repair robot work for you, ride out storms and meteor showers, and grow your board until the Last Button fits.",
     "store_live": false,
     "store_url": "https://store.steampowered.com/app/5526030/"
   },

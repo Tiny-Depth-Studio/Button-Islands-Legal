@@ -5,11 +5,8 @@ checkout, Tiny-Depth-Studio-Marketing), which holds the store text in every lang
 already read on the store page, translated with the game. A game site keeps its own game's short description and
 feature list; the studio site keeps the short description of every game, for its game cards.
 
-  Button Islands, Pixel Glitch  <Game>/StoreText/<steam language>.txt: "#short" then the text; the feature list
-                                is the last [list] block of the "#about" text.
-  Clicker Ore                   ClickerOre/StoreText/StoreDescription_*_storepage.json (the newest): per Steam
-                                language app[content][short_description] and the last [list] block of
-                                app[content][about] (its first FEATURES_SHOWN items).
+  <Game>/StoreText/<steam language>.txt: "#short" then the text; the feature list is the last [list] block of the
+  "#about" text (Clicker Ore: its first FEATURES_SHOWN items).
 
 A feature item "[b]Title[/b] - text" becomes {"title", "text"}; an item whose bold part runs on into the sentence
 becomes {"lead", "text"}; an item without bold text becomes {"text"}.
@@ -33,9 +30,9 @@ MARKETING = "Tiny-Depth-Studio-Marketing"
 FEATURES_SHOWN = 12
 
 GAMES = {
-    "clicker-ore": {"repo": "Clicker-Ore-Legal", "folder": "ClickerOre", "kind": "storepage"},
-    "button-islands": {"repo": "Button-Islands-Legal", "folder": "ButtonIslands", "kind": "txt"},
-    "pixel-glitch": {"repo": "Pixel-Glitch-Legal", "folder": "PixelGlitch", "kind": "txt"},
+    "clicker-ore": {"repo": "Clicker-Ore-Legal", "folder": "ClickerOre", "limit": FEATURES_SHOWN},
+    "button-islands": {"repo": "Button-Islands-Legal", "folder": "ButtonIslands"},
+    "pixel-glitch": {"repo": "Pixel-Glitch-Legal", "folder": "PixelGlitch"},
 }
 STUDIO_REPO = "tiny-depth-studio.github.io"
 
@@ -75,34 +72,18 @@ def feature_list(about, limit=None):
     return [feature(item) for item in items[:limit]]
 
 
-def read_txt(path):
+def read_txt(path, limit=None):
     text = io.open(path, encoding="utf-8").read().replace("\r\n", "\n")
     sections = dict(re.findall(r"^#(\w+)\n(.*?)(?=^#\w+\n|\Z)", text, re.M | re.S))
-    return {"short": clean(sections.get("short", "")), "features": feature_list(sections.get("about", ""))}
-
-
-def read_storepage(path):
-    data = json.load(io.open(path, encoding="utf-8"))
-    result = {}
-    for steam, fields in data["languages"].items():
-        result[steam] = {
-            "short": clean(fields.get("app[content][short_description]", "")),
-            "features": feature_list(fields.get("app[content][about]", ""), FEATURES_SHOWN),
-        }
-    return result
+    return {"short": clean(sections.get("short", "")), "features": feature_list(sections.get("about", ""), limit)}
 
 
 def game_texts(marketing, slug):
     spec = GAMES[slug]
     folder = os.path.join(marketing, spec["folder"], "StoreText")
-    if spec["kind"] == "storepage":
-        pages = sorted(glob.glob(os.path.join(folder, "StoreDescription_*_storepage.json")))
-        if not pages:
-            raise SystemExit("no storepage JSON in " + folder)
-        return read_storepage(pages[-1])
     result = {}
     for path in glob.glob(os.path.join(folder, "*.txt")):
-        result[os.path.splitext(os.path.basename(path))[0]] = read_txt(path)
+        result[os.path.splitext(os.path.basename(path))[0]] = read_txt(path, spec.get("limit"))
     return result
 
 

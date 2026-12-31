@@ -121,7 +121,8 @@ def key_arguments(game):
     sources = {"Input": input_keys(game), "Hotkey": hotkeys(game)}
     result = {}
     for topic, block in re.findall(
-            r'\[GameTextKeys\.GuideTopicBody\("([a-z0-9_]+)"\)\] = new\[\]\s*\{(.*?)\}', read(game, KEY_ARGUMENTS), re.S):
+            r'\[GameTextKeys\.GuideTopicBody\("([a-z0-9_]+)"\)\] = (?:Plain|Highlighted)\((.*?)\)\s*(?:,\s*\[|\};)',
+            read(game, KEY_ARGUMENTS).replace("[GameTextKeys.", "[[GameTextKeys."), re.S):
         labels = []
         for source, name in re.findall(r"From(Input|Hotkey)\((?:InputKeyBinding|HotkeyAction)\.(\w+)\)", block):
             if name not in sources[source]:

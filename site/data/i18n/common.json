@@ -883,7 +883,7 @@
    "alt.trailer": "{game} trailer",
    "alt.artwork": "{game} store artwork",
    "game.clicker-ore": "Idle mining and clicker game",
-   "game.button-islands": "Shape-fitting 3D clicker game",
+   "game.button-islands": "Cozy 3D idle clicker game",
    "game.pixel-glitch": "Incremental pixel destruction game"
   },
   "tr": {
@@ -936,7 +936,7 @@
    "alt.trailer": "{game} fragmanı",
    "alt.artwork": "{game} mağaza görseli",
    "game.clicker-ore": "Idle madencilik ve tıklama oyunu",
-   "game.button-islands": "Şekil yerleştirmeli 3D tıklama oyunu",
+   "game.button-islands": "Rahatlatıcı 3D idle tıklama oyunu",
    "game.pixel-glitch": "Artımlı piksel yıkım oyunu"
   },
   "fr": {
@@ -989,7 +989,7 @@
    "alt.trailer": "Bande-annonce de {game}",
    "alt.artwork": "Illustration de {game} sur Steam",
    "game.clicker-ore": "Jeu idle de minage et clicker",
-   "game.button-islands": "Jeu clicker 3D d'assemblage de formes",
+   "game.button-islands": "Jeu idle clicker 3D douillet",
    "game.pixel-glitch": "Jeu incrémental de destruction de pixels"
   },
   "it": {
@@ -1042,7 +1042,7 @@
    "alt.trailer": "Trailer di {game}",
    "alt.artwork": "Immagine di {game} su Steam",
    "game.clicker-ore": "Gioco idle di estrazione mineraria e clicker",
-   "game.button-islands": "Gioco clicker 3D a incastro di forme",
+   "game.button-islands": "Rilassante gioco idle clicker 3D",
    "game.pixel-glitch": "Gioco incrementale di distruzione di pixel"
   },
   "de": {
@@ -1095,7 +1095,7 @@
    "alt.trailer": "{game} Trailer",
    "alt.artwork": "{game} Store-Grafik",
    "game.clicker-ore": "Idle-Mining- und Clicker-Spiel",
-   "game.button-islands": "3D-Clicker zum Einpassen von Formen",
+   "game.button-islands": "Gemütlicher 3D-Idle-Clicker",
    "game.pixel-glitch": "Inkrementelles Pixel-Zerstörungsspiel"
   },
   "es": {
@@ -1148,7 +1148,7 @@
    "alt.trailer": "Tráiler de {game}",
    "alt.artwork": "Imagen de {game} en Steam",
    "game.clicker-ore": "Juego idle de minería y clicker",
-   "game.button-islands": "Juego clicker 3D de encajar formas",
+   "game.button-islands": "Acogedor juego idle clicker 3D",
    "game.pixel-glitch": "Juego incremental de destrucción de píxeles"
   },
   "es_la": {
@@ -1201,7 +1201,7 @@
    "alt.trailer": "Tráiler de {game}",
    "alt.artwork": "Imagen de {game} en Steam",
    "game.clicker-ore": "Juego idle de minería y clicker",
-   "game.button-islands": "Juego clicker 3D de encajar formas",
+   "game.button-islands": "Relajante juego idle clicker 3D",
    "game.pixel-glitch": "Juego incremental de destrucción de píxeles"
   },
   "pt": {
@@ -1254,7 +1254,7 @@
    "alt.trailer": "Trailer de {game}",
    "alt.artwork": "Imagem de {game} no Steam",
    "game.clicker-ore": "Jogo idle de mineração e clicker",
-   "game.button-islands": "Jogo clicker 3D de encaixar formas",
+   "game.button-islands": "Jogo idle clicker 3D acolhedor",
    "game.pixel-glitch": "Jogo incremental de destruição de píxeis"
   },
   "pt_br": {
@@ -1307,7 +1307,7 @@
    "alt.trailer": "Trailer de {game}",
    "alt.artwork": "Arte de {game} na Steam",
    "game.clicker-ore": "Jogo idle de mineração e clicker",
-   "game.button-islands": "Jogo clicker 3D de encaixar formas",
+   "game.button-islands": "Jogo idle clicker 3D aconchegante",
    "game.pixel-glitch": "Jogo incremental de destruição de pixels"
   },
   "nl": {
@@ -1360,7 +1360,7 @@
    "alt.trailer": "{game} trailer",
    "alt.artwork": "{game} Steam-afbeelding",
    "game.clicker-ore": "Idle mijnbouw- en clickergame",
-   "game.button-islands": "3D-clickergame waarin je vormen laat passen",
+   "game.button-islands": "Gezellige 3D idle-clickergame",
    "game.pixel-glitch": "Incrementele pixelvernietigingsgame"
   },
   "da": {
@@ -1413,7 +1413,7 @@
    "alt.trailer": "{game} trailer",
    "alt.artwork": "{game} butiksbillede",
    "game.clicker-ore": "Idle-mine- og clickerspil",
-   "game.button-islands": "3D-clickerspil, hvor former skal passe ind",
+   "game.button-islands": "Hyggeligt 3D idle-clickerspil",
    "game.pixel-glitch": "Inkrementelt spil om at ødelægge pixels"
   },
   "no": {
@@ -1466,7 +1466,7 @@
    "alt.trailer": "{game} trailer",
    "alt.artwork": "{game} butikkbilde",
    "game.clicker-ore": "Idle gruve- og klikkerspill",
-   "game.button-islands": "3D-klikkerspill der former skal passe inn",
+   "game.button-islands": "Koselig 3D idle-klikkerspill",
    "game.pixel-glitch": "Inkrementelt spill om å ødelegge piksler"
   },
   "sv": {
@@ -1519,7 +1519,7 @@
    "alt.trailer": "{game} trailer",
    "alt.artwork": "{game} butiksbild",
    "game.clicker-ore": "Idle-gruv- och klickerspel",
-   "game.button-islands": "3D-klickerspel där former ska passa in",
+   "game.button-islands": "Mysigt 3D idle-klickerspel",
    "game.pixel-glitch": "Inkrementellt pixelförstörelsespel"
   },
   "fi": {
@@ -1572,7 +1572,7 @@
    "alt.trailer": "{game}, traileri",
    "alt.artwork": "{game}, kaupan kuva",
    "game.clicker-ore": "Idle-kaivos- ja naksuttelupeli",
-   "game.button-islands": "3D-naksuttelupeli muotojen sovittamisesta",
+   "game.button-islands": "Rento 3D idle -klikkailupeli",
    "game.pixel-glitch": "Inkrementaalinen pikselituhopeli"
   },
   "pl": {
@@ -1625,7 +1625,7 @@
    "alt.trailer": "{game} – zwiastun",
    "alt.artwork": "{game} – grafika ze sklepu",
    "game.clicker-ore": "Gra idle o kopaniu i klikaniu",
-   "game.button-islands": "Klikanka 3D o dopasowywaniu kształtów",
+   "game.button-islands": "Przytulny idle clicker 3D",
    "game.pixel-glitch": "Inkrementalna gra o niszczeniu pikseli"
   },
   "cs": {
@@ -1678,7 +1678,7 @@
    "alt.trailer": "{game} – trailer",
    "alt.artwork": "{game} – obrázek z obchodu",
    "game.clicker-ore": "Idle těžařská klikací hra",
-   "game.button-islands": "3D klikací hra o skládání tvarů",
+   "game.button-islands": "Útulná 3D idle klikačka",
    "game.pixel-glitch": "Inkrementální hra o ničení pixelů"
   },
   "hu": {
@@ -1731,7 +1731,7 @@
    "alt.trailer": "{game} – előzetes",
    "alt.artwork": "{game} – áruházi kép",
    "game.clicker-ore": "Idle bányászós klikkelős játék",
-   "game.button-islands": "Formaillesztős 3D klikkelős játék",
+   "game.button-islands": "Hangulatos 3D idle clicker játék",
    "game.pixel-glitch": "Inkrementális pixelromboló játék"
   },
   "ro": {
@@ -1784,7 +1784,7 @@
    "alt.trailer": "Trailer {game}",
    "alt.artwork": "Imagine {game} din magazin",
    "game.clicker-ore": "Joc idle de minerit și clicker",
-   "game.button-islands": "Joc clicker 3D în care potrivești forme",
+   "game.button-islands": "Joc idle clicker 3D relaxant",
    "game.pixel-glitch": "Joc incremental de distrugere a pixelilor"
   },
   "bg": {
@@ -1837,7 +1837,7 @@
    "alt.trailer": "{game} – трейлър",
    "alt.artwork": "{game} – изображение от магазина",
    "game.clicker-ore": "Idle игра за копаене и кликане",
-   "game.button-islands": "3D кликер игра с подреждане на форми",
+   "game.button-islands": "Уютна 3D idle кликер игра",
    "game.pixel-glitch": "Инкрементална игра за унищожаване на пиксели"
   },
   "el": {
@@ -1890,7 +1890,7 @@
    "alt.trailer": "{game} – τρέιλερ",
    "alt.artwork": "{game} – εικόνα καταστήματος",
    "game.clicker-ore": "Idle παιχνίδι εξόρυξης και κλικ",
-   "game.button-islands": "3D παιχνίδι κλικ με ταίριασμα σχημάτων",
+   "game.button-islands": "Χαλαρό 3D idle clicker παιχνίδι",
    "game.pixel-glitch": "Αυξητικό παιχνίδι καταστροφής pixel"
   },
   "ru": {
@@ -1943,7 +1943,7 @@
    "alt.trailer": "{game}: трейлер",
    "alt.artwork": "{game}: изображение из магазина",
    "game.clicker-ore": "Idle-игра про добычу руды и кликер",
-   "game.button-islands": "3D-кликер о размещении фигур",
+   "game.button-islands": "Уютный 3D idle-кликер",
    "game.pixel-glitch": "Инкрементальная игра о разрушении пикселей"
   },
   "uk": {
@@ -1996,7 +1996,7 @@
    "alt.trailer": "{game}: трейлер",
    "alt.artwork": "{game}: зображення з крамниці",
    "game.clicker-ore": "Idle-гра про видобуток руди та клікер",
-   "game.button-islands": "3D-клікер про розміщення фігур",
+   "game.button-islands": "Затишний 3D idle-клікер",
    "game.pixel-glitch": "Інкрементальна гра про руйнування пікселів"
   },
   "zh_hans": {
@@ -2049,7 +2049,7 @@
    "alt.trailer": "{game} 预告片",
    "alt.artwork": "{game} 商店图片",
    "game.clicker-ore": "放置挖矿点击游戏",
-   "game.button-islands": "形状拼放 3D 点击游戏",
+   "game.button-islands": "温馨治愈的 3D 放置点击游戏",
    "game.pixel-glitch": "增量式像素破坏游戏"
   },
   "zh_hant": {
@@ -2102,7 +2102,7 @@
    "alt.trailer": "{game} 預告片",
    "alt.artwork": "{game} 商店圖片",
    "game.clicker-ore": "放置挖礦點擊遊戲",
-   "game.button-islands": "形狀拼放 3D 點擊遊戲",
+   "game.button-islands": "溫馨療癒的 3D 放置點擊遊戲",
    "game.pixel-glitch": "增量式像素破壞遊戲"
   },
   "ja": {
@@ -2155,7 +2155,7 @@
    "alt.trailer": "{game} トレーラー",
    "alt.artwork": "{game} ストア画像",
    "game.clicker-ore": "放置系採掘クリッカーゲーム",
-   "game.button-islands": "形を組み合わせる3Dクリッカーゲーム",
+   "game.button-islands": "まったり遊べる3D放置クリッカーゲーム",
    "game.pixel-glitch": "ピクセル破壊インクリメンタルゲーム"
   },
   "ko": {
@@ -2208,7 +2208,7 @@
    "alt.trailer": "{game} 트레일러",
    "alt.artwork": "{game} 상점 이미지",
    "game.clicker-ore": "방치형 채굴 클리커 게임",
-   "game.button-islands": "모양 맞추기 3D 클리커 게임",
+   "game.button-islands": "아늑한 3D 방치형 클리커 게임",
    "game.pixel-glitch": "증분형 픽셀 파괴 게임"
   },
   "th": {
@@ -2261,7 +2261,7 @@
    "alt.trailer": "ตัวอย่างเกม {game}",
    "alt.artwork": "ภาพร้านค้าของ {game}",
    "game.clicker-ore": "เกมขุดแร่แบบ idle และคลิกเกอร์",
-   "game.button-islands": "เกมคลิกเกอร์ 3 มิติแนววางรูปทรง",
+   "game.button-islands": "เกมคลิกเกอร์แนว idle 3 มิติแสนผ่อนคลาย",
    "game.pixel-glitch": "เกมทำลายพิกเซลแบบค่อยๆ เติบโต"
   },
   "vi": {
@@ -2314,7 +2314,7 @@
    "alt.trailer": "Đoạn giới thiệu {game}",
    "alt.artwork": "Ảnh cửa hàng của {game}",
    "game.clicker-ore": "Trò chơi đào mỏ idle và clicker",
-   "game.button-islands": "Trò chơi clicker 3D xếp hình khối",
+   "game.button-islands": "Trò chơi idle clicker 3D nhẹ nhàng, ấm áp",
    "game.pixel-glitch": "Trò chơi phá hủy pixel dạng tăng tiến"
   },
   "id": {
@@ -2367,7 +2367,7 @@
    "alt.trailer": "Trailer {game}",
    "alt.artwork": "Gambar toko {game}",
    "game.clicker-ore": "Game idle menambang dan clicker",
-   "game.button-islands": "Game clicker 3D menyusun bentuk",
+   "game.button-islands": "Game idle clicker 3D yang santai",
    "game.pixel-glitch": "Game inkremental penghancur piksel"
   },
   "ms": {
@@ -2420,7 +2420,7 @@
    "alt.trailer": "Treler {game}",
    "alt.artwork": "Imej kedai {game}",
    "game.clicker-ore": "Permainan idle melombong dan klik",
-   "game.button-islands": "Permainan klik 3D menyusun bentuk",
+   "game.button-islands": "Permainan idle clicker 3D yang santai",
    "game.pixel-glitch": "Permainan inkremental memusnahkan piksel"
   },
   "ar": {
@@ -2473,7 +2473,7 @@
    "alt.trailer": "العرض الدعائي لـ {game}",
    "alt.artwork": "صورة {game} في المتجر",
    "game.clicker-ore": "لعبة تعدين ونقر خاملة",
-   "game.button-islands": "لعبة نقر ثلاثية الأبعاد لتركيب الأشكال",
+   "game.button-islands": "لعبة نقر ثلاثية الأبعاد هادئة تتقدم حتى في غيابك",
    "game.pixel-glitch": "لعبة تدريجية لتدمير البكسلات"
   }
  }
